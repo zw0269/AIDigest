@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-11-28</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-11-28</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-11-28</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 37 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">37</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">2</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">35</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">2 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">2 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Nov/27/datasette-charts/" target="_blank" rel="noopener">datasette-charts 0.4a0</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette-charts 0.4a0
+        The new datasette-charts plugin has its own plugin hook to allow other plugins to define new chart types, but I hadn&#x27;t actually used it for anything yet. I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design. This release a...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>datasette-charts 0.4a0：作者让 Claude Opus 5.5 写了个实验性插件来试用图表类型插件钩子，发现设计上的若干摩擦点，本版修复，使扩展图表插件更易写；另新增插件官网。</div>
+        <div class="item-url">https://simonwillison.net/2026/Nov/27/datasette-charts/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Nov/27/datasette-mcp/" target="_blank" rel="noopener">datasette-mcp 0.4</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette-mcp 0.4
+        Fixed for compatibility with Datasette 1.0a44.
+    
+    
+        Tags: model-context-protocol, datasette</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>datasette-mcp 0.4：修复与 Datasette 1.0a44 的兼容性。</div>
+        <div class="item-url">https://simonwillison.net/2026/Nov/27/datasette-mcp/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">35 条 · 2 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678100" target="_blank" rel="noopener">The Monumental Achievement of the Stanford Encyclopedia of Philosophy</a>
+        <div class="item-summary">斯坦福哲学百科全书（SEP）的长期价值与运作方式回顾，称赞其作为免费、同行评审的学术参考的成就。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678100</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678367" target="_blank" rel="noopener">Show HN: Quark – native apps with react. no webview or Chromium</a>
+        <div class="item-summary">Show HN：Quark，用 React 写原生应用，不依赖 WebView 或 Chromium。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678367</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678221" target="_blank" rel="noopener">Google will show developers&#x27; home addresses on the Play Store</a>
+        <div class="item-summary">Google 将在 Play 商店公开显示开发者的家庭住址，引发隐私担忧。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678221</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678052" target="_blank" rel="noopener">Interactive &#x27;Map&#x27; of the Generalized Riemann Hypothesis</a>
+        <div class="item-summary">广义黎曼猜想的交互式“地图”，用可视化方式梳理相关命题的依赖关系。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678052</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678273" target="_blank" rel="noopener">Physics Breakthrough Simulator</a>
+        <div class="item-summary">一个“物理突破模拟器”项目，用交互方式模拟物理探索过程。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678273</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678238" target="_blank" rel="noopener">Making progress in physics as a hobbyist</a>
+        <div class="item-summary">一位业余爱好者分享在物理学上取得进展的方法与经验。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678238</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678281" target="_blank" rel="noopener">Show HN: Free check of whether AI assistants recommend your brand</a>
+        <div class="item-summary">Show HN：免费检测 AI 助手是否会推荐你的品牌。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678281</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678235" target="_blank" rel="noopener">OpenD2K is a native, open-source rebuild of the original Dune 2000</a>
+        <div class="item-summary">OpenD2K：对经典游戏《沙丘 2000》的原生开源重制。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678235</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678242" target="_blank" rel="noopener">An exhaustive review of design tool hover areas</a>
+        <div class="item-summary">对各类设计工具中鼠标悬停区域（hover area）行为的详尽对比评测。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678242</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678057" target="_blank" rel="noopener">TamaDB: A document-centric cache for data exchange</a>
+        <div class="item-summary">TamaDB：面向数据交换的、以文档为中心的缓存。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678057</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678265" target="_blank" rel="noopener">From Model Compression to Looped Transformers</a>
+        <div class="item-summary">从模型压缩到循环 Transformer（Looped Transformers）的技术综述。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678265</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678102" target="_blank" rel="noopener">Taking Email Back</a>
+        <div class="item-summary">“夺回电子邮件”：呼吁摆脱大厂控制、重新掌握自己的邮件。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678102</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678148" target="_blank" rel="noopener">GitHub – SeanFDZ/Agentbridge: Let AI Agents Control Classic Mac OS</a>
+        <div class="item-summary">GitHub 项目 Agentbridge：让 AI 智能体操控经典 Mac OS。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678148</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678153" target="_blank" rel="noopener">Disk Utility needs loving care and attention</a>
+        <div class="item-summary">文章认为 macOS 磁盘工具（Disk Utility）需要被认真打磨改进。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678153</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678194" target="_blank" rel="noopener">Situational Awareness Q3 2026 newsletter makes some bold claims</a>
+        <div class="item-summary">Situational Awareness 2026 年 Q3 通讯做出了若干大胆的 AI 预测。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678194</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678270" target="_blank" rel="noopener">Show HN: Orion game launcher, one app to rule them all</a>
+        <div class="item-summary">Show HN：Orion 游戏启动器，一个应用统管所有游戏库。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678270</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678073" target="_blank" rel="noopener">Control the EQ on Sony headphones from your laptop</a>
+        <div class="item-summary">在笔记本上控制 Sony 耳机均衡器（EQ）的工具。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678073</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678290" target="_blank" rel="noopener">iOS on iPod Nano</a>
+        <div class="item-summary">把 iOS 跑在 iPod Nano 上的硬件改造项目。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678290</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678183" target="_blank" rel="noopener">A fungus that survived Chernobyl could help trap and destroy toxic chemicals</a>
+        <div class="item-summary">一种在切尔诺贝利幸存的真菌，或可用于捕获并降解有毒化学物质。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678183</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678121" target="_blank" rel="noopener">Xpeng Says Its Humanoid Robot Will Cost the Same as an EV</a>
+        <div class="item-summary">小鹏称其人形机器人的价格将与一辆电动车相当。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678121</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678252" target="_blank" rel="noopener">Show HN: Analyze Postgres migration locks in the browser, with a real Postgres</a>
+        <div class="item-summary">Show HN：在浏览器里用真实 Postgres 分析数据库迁移会产生哪些锁。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678252</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678257" target="_blank" rel="noopener">PingRoom GitHub Inbox</a>
+        <div class="item-summary">PingRoom GitHub Inbox：面向 GitHub 通知的收件箱工具。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678257</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678311" target="_blank" rel="noopener">LA schools block Google&#x27;s AI features, consider dropping tech giant&#x27;s products</a>
+        <div class="item-summary">洛杉矶学区屏蔽 Google 的 AI 功能，并考虑弃用其产品。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678311</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678368" target="_blank" rel="noopener">Gemma 4 fine-tuning overview</a>
+        <div class="item-summary">Gemma 4 微调方法概览。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678368</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678186" target="_blank" rel="noopener">AI Isn&#x27;t That Dangerous</a>
+        <div class="item-summary">观点文章：认为 AI 并没有那么危险。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678186</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678277" target="_blank" rel="noopener">Russian Orthodox Church Patriarch Kirill Calls on Christians to Tame AI</a>
+        <div class="item-summary">俄罗斯东正教牧首基里尔呼吁基督徒“驯服”AI。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678277</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678137" target="_blank" rel="noopener">TONE3000 DIY Pedal Build Guide</a>
+        <div class="item-summary">TONE3000 DIY 效果器踏板制作指南。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678137</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678356" target="_blank" rel="noopener">So, I rewrote my game in C3</a>
+        <div class="item-summary">作者分享用 C3 语言重写自己游戏的经历。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678356</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678061" target="_blank" rel="noopener">OpenAI countersues Apple for allegedly stealing trade secrets</a>
+        <div class="item-summary">OpenAI 反诉 Apple，指控其窃取商业机密。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678061</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50678283" target="_blank" rel="noopener">Ask HN: Who is still worried about copyright issues with AI generated code?</a>
+        <div class="item-summary">Ask HN：还有谁在担心 AI 生成代码的版权问题？</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50678283</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=YTi9PMNf7gU" target="_blank" rel="noopener">203x Uplink — Can AI Replace Engineers? Gemini 4 Neon Just Beat Fable 5.2（31,474 次播放）</a>
+        <div class="item-summary">视频讨论 AI 能否取代工程师，并称 Gemini 4 Neon 在测试中击败了 Fable 5.2。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=YTi9PMNf7gU</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=U5Fnz5jaBzE" target="_blank" rel="noopener">Paul J Lipsky — AI News: New Claude Apps (Insane), Jensen&#x27;s Back, and So Many ChatGPT Updates.（78,672 次播放）</a>
+        <div class="item-summary">AI 新闻周报：Claude 新应用、黄仁勋回归话题，以及 ChatGPT 的多项更新。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=U5Fnz5jaBzE</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=giCUyt6JVnQ" target="_blank" rel="noopener">DevArt — Gemini Neon...the BEST model I&#x27;ve ever tested（17,087 次播放）</a>
+        <div class="item-summary">博主评测 Gemini Neon，称其为自己测过最好的模型。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=giCUyt6JVnQ</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=KbON0O7DkrE" target="_blank" rel="noopener">Tony Lotis — Anthropic Just Released Claude Apps (Master It in 12 Minutes)（20,806 次播放）</a>
+        <div class="item-summary">12 分钟上手 Anthropic 新发布的 Claude Apps 教程。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=KbON0O7DkrE</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=0L8TWnPksMU" target="_blank" rel="noopener">Xavier Mitjana — I Pay for ChatGPT, Gemini, and Claude: Which One I Recommend（46,827 次播放）</a>
+        <div class="item-summary">同时付费使用 ChatGPT、Gemini、Claude 的博主，给出自己最推荐的一个。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=0L8TWnPksMU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

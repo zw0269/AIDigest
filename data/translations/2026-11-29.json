@@ -1,0 +1,43 @@
+{
+  "manual_summaries": {
+    "https://news.ycombinator.com/item?id=50687142": "Bike-0：基于图结构的自行车零件兼容性与库存引擎。",
+    "https://news.ycombinator.com/item?id=50687074": "英国高级部长警告，福利系统遭黑客攻击后可能出现更多网络攻击。",
+    "https://news.ycombinator.com/item?id=50686813": "Tell HN：设想 2046 年，一位“手写代码的传奇程序员”接受提问（AMA）。",
+    "https://news.ycombinator.com/item?id=50686971": "文章介绍一些被忽视、可能延年益寿的营养素。",
+    "https://www.youtube.com/watch?v=hrsuKVJ6GG4": "视频称 Anthropic 改变了 Claude Code 的规则，讲解新变化及其影响。",
+    "https://www.youtube.com/watch?v=6qQN_xW_0rc": "Better Stack 实测 Gortex 配合 Claude Code，声称可减少 94% 的 token 消耗。",
+    "https://news.ycombinator.com/item?id=50686886": "一段展示蛇如何运动的视频。",
+    "https://news.ycombinator.com/item?id=50687103": "文章讨论观察者、大模型对齐与制图（cartography）之间的类比。",
+    "https://news.ycombinator.com/item?id=50687028": "报道：一个人如何把 AI 当作自己的“僚机”来约会。",
+    "https://news.ycombinator.com/item?id=50686738": "一段与鼓相关的视频（YouTube Drums）。",
+    "https://www.youtube.com/watch?v=AxGVFK1yZCc": "日语视频，声称 Anthropic 在有意妨碍 Claude，并讨论其依据。",
+    "https://news.ycombinator.com/item?id=50686976": "Show HN：Makethisbigger，通过指向并说话来指挥编码智能体。",
+    "https://news.ycombinator.com/item?id=50687043": "2013 年的无框架测地线穹顶（Frameless Geodesic Dome）设计介绍。",
+    "https://news.ycombinator.com/item?id=50687058": "Show HN：作者自制 DAW（数字音频工作站），让朋友和 AI 智能体一起合奏。",
+    "https://news.ycombinator.com/item?id=50687007": "Show HN：Hidely（标题未说明用途，信息有限）。",
+    "https://news.ycombinator.com/item?id=50686994": "Verified Garbage：一个实验性的、经形式化验证的密码学库。",
+    "https://news.ycombinator.com/item?id=50686737": "介绍木工大师 Krenov 的手工刨。",
+    "https://news.ycombinator.com/item?id=50686783": "讲述作品被人说成是 AI 写的是什么感受。",
+    "https://www.youtube.com/watch?v=MslLRnu5Sds": "日语视频：用 Claude 就能把任何东西生成 3D 模型。",
+    "https://news.ycombinator.com/item?id=50687017": "探讨如何构建一门主流的、可形式化验证的编程语言。",
+    "https://www.youtube.com/watch?v=R_HufH0Gfb4": "视频介绍 Obsidian 已能连接各类 AI 智能体（Claude、Grok Bot、Hermes）。",
+    "https://news.ycombinator.com/item?id=50687080": "BugStage：面向单一维护者的 Git 网页服务器与讨论板。",
+    "https://news.ycombinator.com/item?id=50686892": "关于“苦涩的教训”（Bitter Lesson，即靠算力扩展胜过人工设计）的讨论。",
+    "https://news.ycombinator.com/item?id=50687077": "回顾可证明安全的加密通讯的长期探索。",
+    "https://news.ycombinator.com/item?id=50687082": "论文：大模型回答中个性化的价值。",
+    "https://news.ycombinator.com/item?id=50686815": "研究称 AI 对男性的评判更严厉，反映性别偏见。",
+    "https://news.ycombinator.com/item?id=50686829": "作者做了一个浏览器扩展，阻止 Twitter/X 未经询问就自动加载新帖子。",
+    "https://news.ycombinator.com/item?id=50687045": "Show HN：Einvoice-check，在 CI 中检查德国 XRechnung 和 ZUGFeRD 电子发票格式。",
+    "https://news.ycombinator.com/item?id=50687071": "观点文章：读博很容易，拥有博士学位不代表聪明。",
+    "https://news.ycombinator.com/item?id=50687036": "Fractal Cluster：分形集群（标题未说明细节，信息有限）。",
+    "https://news.ycombinator.com/item?id=50686859": "Show HN：用 Go 和 Rust 构建每秒百万级请求（1M+ RPS）的分布式引擎。",
+    "https://news.ycombinator.com/item?id=50686929": "西雅图一项工程奇迹背后的谜团：堆积成“金字塔”的死鱼。",
+    "https://news.ycombinator.com/item?id=50687129": "观点文章“你是文字工作者”，探讨在 AI 时代以文本为工作的人。",
+    "https://news.ycombinator.com/item?id=50686896": "介绍写时复制（CoW）B+ 树的有趣之处。",
+    "https://news.ycombinator.com/item?id=50686923": "宣称为 45 种智能体提供第一的本地持久记忆（31k stars）的项目。"
+  },
+  "translations": {
+    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/": "作者观察到 2026 下半年的前沿大模型视觉推理与设计能力大幅提升，让文本模型用代码生成 2D 图或 3D 模型往往很实用，且因为是代码，可继续精确编辑，因此比专用图像模型更有用。",
+    "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/": "datasette-charts-pie 0.1a0：作者本不喜欢饼图，但为验证新增图表类型的扩展接口而做了这个插件，提供饼图、环形图、旭日图、玫瑰图。"
+  }
+}

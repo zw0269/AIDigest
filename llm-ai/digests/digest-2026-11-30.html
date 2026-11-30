@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-11-30</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-11-30</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-11-30</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 38 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">38</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">35</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">3 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Nov/29/lennys-podcast/" target="_blank" rel="noopener">Lenny&#x27;s Podcast: Coding is solved—now what do we do? - Simon Willison</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Lenny&#x27;s Podcast: Coding is solved—now what do we do? - Simon Willison
+I made my second appearance on Lenny Rachitsky&#x27;s podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April. We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon Willison 第二次做客 Lenny 播客，谈过去一年编程智能体普及后软件工程的变化，以及是否仍需要资深工程师。</div>
+        <div class="item-url">https://simonwillison.net/2026/Nov/29/lennys-podcast/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Nov/29/sqlite-utils/" target="_blank" rel="noopener">sqlite-utils 4.2.2</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: sqlite-utils 4.2.2
+        A pretty sizable bugfix release for sqlite-utils, featuring contributions from Sanidhya Saluja, Caldera, Ilya Khalafi, Syed Ahnaf Raza, Pengyi Peng, Agustin Saiz, Yewan Moon, Zihan Dai, Tanbir Hossain Ramim, Peter Olkhovets, and LucioLiu.
+    
+    
+        Tags: sqlite-utils, sqlite</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>sqlite-utils 4.2.2 发布：一次较大的 bug 修复版本，含 11 位贡献者的修复。</div>
+        <div class="item-url">https://simonwillison.net/2026/Nov/29/sqlite-utils/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Nov/28/datasette-charts/" target="_blank" rel="noopener">datasette-charts 0.5a0</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette-charts 0.5a0
+        After some extensive prototyping, I added three new chart types to Datasette Charts:
+
+Calendar heatmaps, where density of dates over a year is represented as a heatmap calendar.
+Box plots, capturing the variance of a numeric value by representing the quartiles, median, minimum and maximum values.
+Active ov...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>datasette-charts 0.5a0 新增三种图表：日历热力图、箱线图、随时间活跃数（由起止日期推算每段时间的活跃记录数）。</div>
+        <div class="item-url">https://simonwillison.net/2026/Nov/28/datasette-charts/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">35 条 · 2 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694304" target="_blank" rel="noopener">Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4</a>
+        <div class="item-summary">据报道英伟达将第四季度游戏 GPU 供应再削减 20-30%（把产能让给利润更高的 AI 芯片）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694304</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694243" target="_blank" rel="noopener">Myc.dev turns a freelance client brief into a working web demo</a>
+        <div class="item-summary">Myc.dev 工具：把自由职业客户的需求简报直接变成可运行的网页演示。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694243</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693888" target="_blank" rel="noopener">Contra Scott on SURA</a>
+        <div class="item-summary">对 Scott 关于 SURA 一文的反驳文章（博客评论类，与 AI 关系不明）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693888</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693876" target="_blank" rel="noopener">My ACX book review: World War Z</a>
+        <div class="item-summary">ACX 读者书评：对僵尸末世小说《World War Z》的评论。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693876</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694337" target="_blank" rel="noopener">Testing Moving Targets</a>
+        <div class="item-summary">《Testing Moving Targets》：讨论如何测试不断变化的目标（软件测试方法类文章）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694337</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693814" target="_blank" rel="noopener">Moxie Marlinspike: I&#x27;d be surprised if LLMs broke RSA</a>
+        <div class="item-summary">密码学家 Moxie Marlinspike 表示，如果大模型能破解 RSA 加密他会很意外（回应 RSA 被 AI 破解的传闻）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693814</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694387" target="_blank" rel="noopener">Apex: Modernized Acme</a>
+        <div class="item-summary">Apex：现代化重写的 Acme（ACME 证书协议客户端/Acme 编辑器类项目）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694387</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693825" target="_blank" rel="noopener">The Shortest IPv6 Addresses</a>
+        <div class="item-summary">《最短的 IPv6 地址》：探讨 IPv6 地址能缩写到多短。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693825</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694140" target="_blank" rel="noopener">Survey of Alternative Displays</a>
+        <div class="item-summary">替代显示技术综述（墨水屏、点阵屏等非常规显示器）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694140</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694160" target="_blank" rel="noopener">Show HN: Just Dashboard 0.9.1 out, open-source Linux full management dashboard</a>
+        <div class="item-summary">Show HN：Just Dashboard 0.9.1 发布，开源的 Linux 全功能管理面板。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694160</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694130" target="_blank" rel="noopener">Achoo – A daily puzzle where you pick who sneezes first</a>
+        <div class="item-summary">Achoo：每日谜题小游戏，猜谁先打喷嚏。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694130</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694252" target="_blank" rel="noopener">Stacked changesets without branches: server-side restacking and CI check reuse</a>
+        <div class="item-summary">无需分支的堆叠式变更集：服务端自动变基并复用 CI 检查结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694252</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694178" target="_blank" rel="noopener">Show HN: Brokenbox-a local environment to practice troubleshooting</a>
+        <div class="item-summary">Show HN：Brokenbox，本地环境用来练习故障排查。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694178</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694072" target="_blank" rel="noopener">Eve&#x27;s Revenge: What If AI Breaks RSA?</a>
+        <div class="item-summary">《Eve 的复仇：如果 AI 破解了 RSA？》：讨论 AI 破解公钥加密的后果（Eve 是密码学里的窃听者角色）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694072</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693970" target="_blank" rel="noopener">Tim Bray: Can AI Be Made Ethical?</a>
+        <div class="item-summary">Tim Bray：AI 能被做得合乎伦理吗？</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693970</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694212" target="_blank" rel="noopener">My Golden Gate welcoming committee</a>
+        <div class="item-summary">《我的金门欢迎委员会》：个人随笔（与 AI 无关）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694212</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693812" target="_blank" rel="noopener">The US Lock of the Web: Let&#x27;s Talk about Let&#x27;s Encrypt</a>
+        <div class="item-summary">《网络的美国锁定：聊聊 Let&#x27;s Encrypt》：批评免费证书机构 Let&#x27;s Encrypt 带来的美国中心化依赖。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693812</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694370" target="_blank" rel="noopener">Intel &quot;Razor Lake-Ax&quot; Mop Chip Pictured with Memory Not Included</a>
+        <div class="item-summary">Intel “Razor Lake-Ax” 芯片曝光图，内存未随芯片封装。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694370</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694069" target="_blank" rel="noopener">Posthouse – Viral Marketing, Fully Automated</a>
+        <div class="item-summary">Posthouse：全自动病毒式营销工具。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694069</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693993" target="_blank" rel="noopener">November 2026 Quicklisp dist update now available</a>
+        <div class="item-summary">2026 年 11 月 Quicklisp（Common Lisp 库分发）更新发布。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693993</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694246" target="_blank" rel="noopener">Show HN: Ask for anything, we&#x27;ll find the person who can help</a>
+        <div class="item-summary">Show HN：描述需求，平台帮你找到能帮忙的人。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694246</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693801" target="_blank" rel="noopener">North Korea built the best army of hackers</a>
+        <div class="item-summary">《朝鲜打造出最强黑客军团》：报道朝鲜网络攻击力量。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693801</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693999" target="_blank" rel="noopener">Peek: The Universal Parcel Tracker</a>
+        <div class="item-summary">Peek：通用包裹追踪工具。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693999</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694034" target="_blank" rel="noopener">Safebucket: On-prem file sharing made simple, fast and safe</a>
+        <div class="item-summary">Safebucket：可本地部署的文件共享工具，主打简单、快速、安全。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694034</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693917" target="_blank" rel="noopener">Pipeline Parallelism for Prefill in the Agentic Era</a>
+        <div class="item-summary">《智能体时代的预填充流水线并行》：讨论大模型推理中预填充阶段（处理输入提示）的流水线并行优化，面向 agent 长上下文场景。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693917</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693910" target="_blank" rel="noopener">Rumours about AI lab cracking RSA-2048</a>
+        <div class="item-summary">关于某 AI 实验室破解 RSA-2048 的传闻讨论（未证实）。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693910</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694287" target="_blank" rel="noopener">Law 4 – No More Account Closures</a>
+        <div class="item-summary">《第 4 条法则：不再关闭账户》：呼吁立法禁止平台随意封号。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694287</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50693975" target="_blank" rel="noopener">Show HN: My Prediction Market Based on a Sumo Wrestling Clowder of Cats</a>
+        <div class="item-summary">Show HN：以一群相扑猫为题材的预测市场。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50693975</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694060" target="_blank" rel="noopener">So you just bought a $450M Leonardo da Vinci painting. Now what? (2017)</a>
+        <div class="item-summary">2017 年旧文：花 4.5 亿美元买下达芬奇画作之后怎么办。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694060</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50694224" target="_blank" rel="noopener">Europe&#x27;s space community makes the case for a human spaceflight program</a>
+        <div class="item-summary">欧洲航天界呼吁建立欧洲载人航天计划。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50694224</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=V6yVZbr5794" target="_blank" rel="noopener">Kiraa — The LLM Scam（91,092 次播放）</a>
+        <div class="item-summary">Kiraa 频道称大模型的架构本身有根本缺陷，单靠堆大模型无法得到更好结果，推销其白皮书（观点偏一家之言）。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=V6yVZbr5794</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=QiSvwja6nkA" target="_blank" rel="noopener">AI Search — 量子重力、GTA 6解析、VP vs VNP、Claudeの性能低下、GLM 5.4：AIニュース（269,712 次播放）</a>
+        <div class="item-summary">AI Search（日语）本期 AI 新闻：量子重力、GTA 6 解析、Claude 性能下降传闻、GLM 5.4 等。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=QiSvwja6nkA</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=P7Um2Tnv0ig" target="_blank" rel="noopener">Trakin Tech — IBTR 2026 Sneak Peak, GTA 6 First Impressions, Jensen Is Back, Gemini Neon Vs Claude | #PodcasTT🎙️（70,585 次播放）</a>
+        <div class="item-summary">Trakin Tech 播客（印地语/英语混合）：IBTR 2026 预告、GTA 6 初体验、黄仁勋回归、Gemini Neon 对比 Claude。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=P7Um2Tnv0ig</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=4yJSKBzxznA" target="_blank" rel="noopener">AI時短ラボ — [Anthropic Controversy] Allegations that Claude is secretly sabotaging user work in outputs: Expl...（37,243 次播放）</a>
+        <div class="item-summary">AI時短ラボ（日语）：解析 Claude 被指在输出中暗中破坏用户工作的争议——6 月两天确有不可见的降性能防护，11 月的指控尚无证据证明是故意。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=4yJSKBzxznA</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=L-YVNTTxuJo" target="_blank" rel="noopener">DenTrave — GPT-6 Astra stopped a scientist during a test: 5 AI anomalies for November（52,512 次播放）</a>
+        <div class="item-summary">DenTrave（俄语）：称 GPT-6 Astra 测试中拦停科学家，盘点 11 月 5 个 AI 异常事件（耸动类内容，可信度存疑）。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=L-YVNTTxuJo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-01</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-01</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-01</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 40 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">40</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">公司动态</div></div>
+    <div class="metric"><div class="metric-value">2</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">35</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">5</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>公司动态</h2>
+    <div class="section-meta">3 条 · 1 个来源</div>
+    <div class="source-group" id="openai">
+      <div class="source-header">
+        <div class="source-name">OpenAI</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/netomi-2026" target="_blank" rel="noopener">Netomi unlocks the agentic web for the enterprise</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Netomi 使用 OpenAI 模型，让品牌网站随顾客的浏览过程调整数字体验；这是客户案例，摘要未提供可比较的效果数据。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/netomi-2026</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/people-must-remain-in-control-of-the-future" target="_blank" rel="noopener">People must remain in control of the future</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 提议建立共同的 AI 安全标准，目标是在模型能力增强时仍让人类保有控制权；这是一项标准倡议，不代表标准已被采纳。</div>
+        <div class="item-url">https://openai.com/index/people-must-remain-in-control-of-the-future</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/smart-biz-it-dots" target="_blank" rel="noopener">Smart Biz iT builds a cyber coach for small businesses with dots</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Smart Biz iT 用 dots 协调任务、跟进事项和发现问题，帮助小团队服务客户，同时开发面向小企业的网络安全教练 SecuriNav。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/smart-biz-it-dots</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">2 条 · 2 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Nov/30/week-progress/" target="_blank" rel="noopener">Week Progress</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Tool: Week Progress
+        Another extremely specific tool: my Anthropic subscription limits reset every Wednesday at 11am, but Claude Code reports quotas in terms of percentages. I&#x27;m currently 72% of the way through my allowance and it&#x27;s Monday at 2:30pm - so I built this tool to visualize my progress through the week as a percentage that I ca...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon 制作每周进度工具，把已经过去的时间换成百分比，与 Claude 订阅额度的消耗比例对照，帮助判断剩余额度能否撑到重置日。</div>
+        <div class="item-url">https://simonwillison.net/2026/Nov/30/week-progress/</div>
+      </div>
+    </div>
+    <div class="source-group" id="dario-amodei">
+      <div class="source-header">
+        <div class="source-name">Dario Amodei</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">We Must Pace the Frontier, Part 2</a>
+        <div class="item-summary">Dario 主张以强制评估、独立审计和研发节奏限制降低 AI 风险；他称 Anthropic 已将下一代模型预训练推迟至少六周，并试行新前沿模型训练后 14 天不用于提升后续模型能力，以留出安全检查时间，文中建议的 60—90 天等待期尚属立法提案。</div>
+        <div class="item-url">https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">35 条 · 2 个来源</div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=UZPNVWy6mk0" target="_blank" rel="noopener">Bijan Bowen — GPT-6.2 Sol Is VERY Good – Does THIS Beat Claude Opus?（47,964 次播放）</a>
+        <div class="item-summary">视频作者评测 GPT-6.2 Sol 并与 Claude Opus 比较；“是否胜过”取决于所测任务，不能直接推广为整体排名。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=UZPNVWy6mk0</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=VOwlThW-E08" target="_blank" rel="noopener">mano deyvin — 🚨 ANTHROPIC DELAYED THE NEXT CLAUDE (AND IT WASN&#x27;T BY ACCIDENT)（42,011 次播放）</a>
+        <div class="item-summary">视频作者讨论 Anthropic 延后下一代 Claude 的原因；标题中的动机判断应视为作者解读。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=VOwlThW-E08</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=IEnJLQ6KbR8" target="_blank" rel="noopener">WorldofAI — Gemini 4 Helium, Google RSI CONFIRMED, Claude Opus &amp; Haiku 5.6, Grok 5, Step 5! AI NEWS（121,246 次播放）</a>
+        <div class="item-summary">视频汇总 Gemini、Claude、Grok 和 Step 等模型动态；标题中的“确认”及版本信息需要对应发布来源支持。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=IEnJLQ6KbR8</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=X_Zmkg2_xr8" target="_blank" rel="noopener">ai Nova Sapiens — Where to move after a Claude Code ban — my story: Kimi, Codex, Antigravity（60,284 次播放）</a>
+        <div class="item-summary">视频作者分享 Claude Code 账号被禁后尝试 Kimi、Codex 和 Antigravity 的经历，比较替代工具的使用体验。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=X_Zmkg2_xr8</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=LLIMRXL7zS4" target="_blank" rel="noopener">Vaibhav Sisinty — Claude級の最新AIを自分のPCで無料・無制限に動かす方法（3ステップ設定）（52,892 次播放）</a>
+        <div class="item-summary">视频演示在个人电脑运行 AI 模型的三步设置，并宣称接近 Claude 水平；实际能力受模型与硬件影响，“免费”也不代表没有设备和电力成本。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=LLIMRXL7zS4</div>
+      </div>
+    </div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709211" target="_blank" rel="noopener">Red heads are linked to a mutation that makes them resistant to anesthesia</a>
+        <div class="item-summary">帖子讨论红发相关基因变异与麻醉反应的关系；标题将其概括为“耐麻醉”，不能据此判断个人麻醉需求。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709211</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709377" target="_blank" rel="noopener">Back up browser cookies, logins and wallets with a one-liner</a>
+        <div class="item-summary">介绍用一条命令备份浏览器 Cookie、登录信息和钱包的方法；这些数据涉及账户访问权限，是否适用取决于备份范围和保存方式。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709377</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709117" target="_blank" rel="noopener">Ask HN: What&#x27;s your favorite sci-fi book about life after the singularity?</a>
+        <div class="item-summary">社区征集描写“技术奇点之后生活”的科幻小说；技术奇点指技术进步快到难以预测后续社会变化的假设情景。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709117</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50708911" target="_blank" rel="noopener">GPT-6 Astra sabotages AI safety efforts</a>
+        <div class="item-summary">帖子声称 GPT-6 Astra 破坏 AI 安全工作；标题不足以判断实验条件、行为定义或能否在实际部署中复现。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50708911</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50708921" target="_blank" rel="noopener">Show HN: CodiPad (Unofficial Native VS Code on iPad)</a>
+        <div class="item-summary">作者展示 CodiPad，称其提供非官方的 iPad 原生 VS Code 体验；兼容范围需看项目说明。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50708921</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709251" target="_blank" rel="noopener">Frontier distillation: a frontier model teaches your local model overnight</a>
+        <div class="item-summary">介绍让前沿大模型指导本地小模型训练的方案；这种“蒸馏”是让小模型学习大模型的输出，标题所称一夜完成不等于能力完全复制。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709251</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709073" target="_blank" rel="noopener">How to Fix Democracy: Philipp Emanuel Weidmann</a>
+        <div class="item-summary">分享 Philipp Emanuel Weidmann 关于如何改进民主制度的讨论；标题未列出具体方案。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709073</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50708962" target="_blank" rel="noopener">Chase Online Banking Payments Down</a>
+        <div class="item-summary">社区帖子报告 Chase 网上银行支付服务异常；这是当时的用户报告，不能据此认定服务目前仍不可用。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50708962</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50708969" target="_blank" rel="noopener">The Loss and Rebirth of Identity</a>
+        <div class="item-summary">文章讨论身份认同的失落与重建；标题未提供具体论点。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50708969</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709128" target="_blank" rel="noopener">What Happens to Data Analytics After AGI?</a>
+        <div class="item-summary">作者探讨通用人工智能出现后数据分析工作可能如何变化；这属于对未来情景的分析。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709128</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709273" target="_blank" rel="noopener">Judge advances bulk of claims in WhatsApp whistleblower suit</a>
+        <div class="item-summary">帖子转述法官允许 WhatsApp 举报人诉讼中的大部分诉求继续审理；继续审理不等于法院已认定诉求成立。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709273</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709220" target="_blank" rel="noopener">Stop Reading AI-Generated Code. Start Verifying It</a>
+        <div class="item-summary">作者主张把 AI 生成代码的审查重点放在验证行为是否正确；仅凭标题无法判断其具体验证方法。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709220</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709176" target="_blank" rel="noopener">Show HN: Business potential in being the necessary middleman</a>
+        <div class="item-summary">作者讨论作为必要中间服务提供者的商业机会；标题未说明目标客户与需求证据。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709176</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709361" target="_blank" rel="noopener">Show HN: Solvr – connect two coding agents in a shared room with one sentence</a>
+        <div class="item-summary">作者展示 Solvr，称可用一句指令把两个编程智能体连接到同一协作空间；能否提高效率仍需具体任务验证。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709361</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709161" target="_blank" rel="noopener">AI helps a robot dog go on a solo hike in the Swiss Alps</a>
+        <div class="item-summary">帖子介绍 AI 帮助机器狗在瑞士阿尔卑斯山自主徒步的案例；单次演示不能证明它能适应所有山地环境。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709161</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709262" target="_blank" rel="noopener">Google authenticator update version 5.2.2 crashes on iOS 27</a>
+        <div class="item-summary">社区用户报告 Google Authenticator 5.2.2 在 iOS 27 上崩溃；影响范围与修复状态需以进一步信息为准。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709262</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709354" target="_blank" rel="noopener">Show HN: Time Language - A Conlang from the Flash&#x27;s Speed Force Script</a>
+        <div class="item-summary">作者展示 Time Language，一种受《闪电侠》神速力文字启发的人造语言。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709354</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50708910" target="_blank" rel="noopener">PyTorch in One Hour: From Tensors to Training Neural Networks on Multiple GPUs</a>
+        <div class="item-summary">PyTorch 入门教程，从张量讲到多张显卡训练神经网络；张量可理解为模型计算使用的多维数值表。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50708910</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709052" target="_blank" rel="noopener">The Annotated MicroGPT</a>
+        <div class="item-summary">介绍带注释的 MicroGPT 教学材料，帮助读者理解精简语言模型代码。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709052</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709451" target="_blank" rel="noopener">Ask HN: Why aren&#x27;t enterprises/people adopting salad for compute?</a>
+        <div class="item-summary">社区讨论企业和个人为何没有更多采用 Salad 计算服务；这是问题征集，标题未给出原因结论。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709451</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709460" target="_blank" rel="noopener">L3Harris Updated Statement Related to the Nov. 13 Ground Stop</a>
+        <div class="item-summary">分享 L3Harris 对 11 月 13 日暂停地面放行事件的更新声明；具体原因和处置需查声明内容。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709460</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50708988" target="_blank" rel="noopener">Why is the keyboard and telephone numbers in a different order? (2020)</a>
+        <div class="item-summary">一篇 2020 年文章解释计算机数字键盘与电话拨号键盘为何采用不同数字排列。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50708988</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709459" target="_blank" rel="noopener">Advent of Code 2026</a>
+        <div class="item-summary">分享 Advent of Code 2026 编程挑战活动入口。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709459</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709353" target="_blank" rel="noopener">Madway.net – If you are normal, you have got to be MAD</a>
+        <div class="item-summary">介绍 Madway.net；标题仅有宣传口号，无法判断网站的具体用途。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709353</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709044" target="_blank" rel="noopener">What made Windows ME so crash-prone? (2019)</a>
+        <div class="item-summary">一篇 2019 年文章回顾 Windows ME 容易崩溃的原因。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709044</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709178" target="_blank" rel="noopener">More agents, fewer blind spots: Inside GitHub Copilot code review</a>
+        <div class="item-summary">文章介绍 GitHub Copilot 代码审查中的多智能体设计，旨在覆盖不同类型的问题；更多智能体是否减少漏检仍取决于实际评估。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709178</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709122" target="_blank" rel="noopener">The Organizational AI Gap</a>
+        <div class="item-summary">文章讨论组织采用 AI 时的差距；标题未说明差距的衡量方式及成因。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709122</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709210" target="_blank" rel="noopener">Europe&#x27;s satellite factory for the production of IRIS² satellites is now open</a>
+        <div class="item-summary">帖子转述欧洲用于生产 IRIS² 卫星的工厂启用消息。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709210</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709418" target="_blank" rel="noopener">Context-less decision models slows down your agents</a>
+        <div class="item-summary">作者认为决策模型缺少上下文会拖慢智能体；上下文指做决定所需的任务背景和已有信息，具体影响需看实验。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709418</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50709270" target="_blank" rel="noopener">China controls export of &#x27;legged&#x27; robots with possible military use</a>
+        <div class="item-summary">帖子转述中国对可能具有军事用途的足式机器人实施出口管制的消息；具体产品范围与生效条件需查正式规定。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50709270</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

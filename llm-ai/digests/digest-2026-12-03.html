@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-03</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-03</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-03</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 71 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">71</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">4</div><div class="metric-label">公司动态</div></div>
+    <div class="metric"><div class="metric-value">2</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">35</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">5</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>公司动态</h2>
+    <div class="section-meta">4 条 · 1 个来源</div>
+    <div class="source-group" id="openai">
+      <div class="source-header">
+        <div class="source-name">OpenAI</div>
+        <div class="source-count">4 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank" rel="noopener">The demand for frontier intelligence</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 经济研究分析企业对前沿推理模型的使用增长，以及不同岗位和能力需求之间的差异；使用量增长本身不等于生产率已得到验证。</div>
+        <div class="item-url">https://openai.com/index/the-demand-for-frontier-intelligence</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/leave-a-nest" target="_blank" rel="noopener">How Leave a Nest’s CIO caught an outdated slide with his dot</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Leave a Nest 的 CIO 分享 dots 在研讨会前发现过时幻灯片、并协助处理 Slack 内 IT 请求的案例；这是个人使用经历。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/leave-a-nest</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/expanding-our-salesforce-partnership" target="_blank" rel="noopener">OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 与 Salesforce 扩大合作，通过更新插件把销售、营销和收入运营流程接入 ChatGPT 与 dots。</div>
+        <div class="item-url">https://openai.com/index/expanding-our-salesforce-partnership</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank" rel="noopener">Bringing dots to more people in ChatGPT</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 宣布向全球 ChatGPT Plus 用户提供 dots，定位为跨应用处理日常工作与生活任务的主动助手。</div>
+        <div class="item-url">https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">2 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">2 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/2/datasette-charts/" target="_blank" rel="noopener">Datasette Charts: Datasette Advent Day 2</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Datasette Charts: Datasette Advent Day 2
+Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data.
+I recorded a new video demo where I take iNaturalist sightings of brown pelicans and explore them using maps, line charts, bar charts, calendar heatmaps and box charts.
+ 
+
+
+    Tags: ...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Datasette Charts 根据数据结构自动推荐图表；Simon 用鹈鹕观测数据演示地图、折线、柱状图和日历热力图等探索方式。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/2/datasette-charts/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/2/datasette/" target="_blank" rel="noopener">datasette 1.0a47</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette 1.0a47
+        Several neat new features in today&#x27;s Datasette alpha:
+
+Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046.
+You can now re-arrange the order in which columns are shown on the table in a way that mixes the relationship columns with the regular ta...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Datasette 1.0a47 在表格页面展示关联记录，并允许将关联字段与普通字段混合排序，方便按实际查看需求组织数据。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/2/datasette/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">35 条 · 2 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739078" target="_blank" rel="noopener">Django&#x27;s third GeoDjango raster fix since August: who is exposed, how to check</a>
+        <div class="item-summary">帖子介绍 GeoDjango 自八月以来第三次栅格功能修复，以及如何检查受影响范围；栅格是按网格组织的地理图像数据，是否受影响需结合实际版本与功能使用情况。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739078</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739157" target="_blank" rel="noopener">14 LLMs fought 314 Street Fighter matches. Here&#x27;s who won (2024)</a>
+        <div class="item-summary">分享 2024 年让 14 个大模型进行 314 场《街头霸王》对战的实验；游戏表现不能直接代表通用推理能力。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739157</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738821" target="_blank" rel="noopener">Show HN: InfraQuine – Self-replicating AWS Infra plus App that fits in a QR code</a>
+        <div class="item-summary">作者展示 InfraQuine，称可将自行复制的 AWS 基础设施和应用描述压缩到二维码中；部署行为与资源成本需看具体实现。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738821</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739278" target="_blank" rel="noopener">A rule buried among 3k facts: pushing rules to coding agents vs. search</a>
+        <div class="item-summary">文章比较把规则主动交给编程智能体与让其自行搜索，关注关键规则淹没在三千条信息中时能否被遵守。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739278</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739084" target="_blank" rel="noopener">Docker Sandboxes CVE-2026-136998: what the 0.55.0 fix covers</a>
+        <div class="item-summary">帖子解释 Docker Sandboxes 0.55.0 对 CVE-2026-136998 的修复范围；具体是否受影响需核对官方公告与所用版本。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739084</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739144" target="_blank" rel="noopener">Odor vocabularies diverge in codability but converge in valence and edibility</a>
+        <div class="item-summary">研究讨论不同语言描述气味的能力存在差异，但在气味好坏及是否可食用的判断上有共同点；具体语言与样本范围需读原文。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739144</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739153" target="_blank" rel="noopener">Small 3D printing side project</a>
+        <div class="item-summary">作者分享一个小型 3D 打印项目；标题未说明具体用途。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739153</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739147" target="_blank" rel="noopener">Why Quantum Cryptanalysis is Bollocks [pdf]</a>
+        <div class="item-summary">一份批评量子密码分析的 PDF；标题表达作者立场，不能据此判断量子攻击的实际可行性。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739147</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739109" target="_blank" rel="noopener">Boris and Tibo: Silicon Valley Embraces the Franchise Player</a>
+        <div class="item-summary">文章借 Boris 和 Tibo 讨论硅谷对核心明星人才的重视；标题未给出其组织效果的证据。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739109</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739258" target="_blank" rel="noopener">Let me be clear: AI is a national emergency</a>
+        <div class="item-summary">作者主张将 AI 视为国家紧急事件；这是政策立场，具体风险依据和建议措施需读原文。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739258</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739205" target="_blank" rel="noopener">Why the NSA Wants You to Hurry</a>
+        <div class="item-summary">题为“为什么 NSA 希望你加快行动”的文章；标题未明确行动内容，不能仅凭标题推定具体安全建议。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739205</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738710" target="_blank" rel="noopener">OpenAI models including Astra coming to Grok Build</a>
+        <div class="item-summary">帖子称包括 Astra 在内的 OpenAI 模型将接入 Grok Build；具体开放时间和使用范围需查产品公告。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738710</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738936" target="_blank" rel="noopener">Proof-Oriented Programming in Verus vs. Lean</a>
+        <div class="item-summary">比较 Verus 与 Lean 的面向证明编程方式；这类方法通过数学证明检查程序是否满足明确写出的要求。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738936</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739120" target="_blank" rel="noopener">China&#x27;s Last Esperanto Students (2023)</a>
+        <div class="item-summary">分享 2023 年关于中国世界语学习者的文章；世界语是一种为跨语言交流设计的人造语言。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739120</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739211" target="_blank" rel="noopener">Study finds potatoes grown in simulated lunar soil match Earth-grown performance</a>
+        <div class="item-summary">帖子转述马铃薯在模拟月壤中生长表现接近地球土壤的研究；模拟土壤实验不能代表真实月球的温度、辐射和重力条件。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739211</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739149" target="_blank" rel="noopener">Aquaweave: Weaving liquid-activated morphine bio-textiles</a>
+        <div class="item-summary">介绍 Aquaweave 液体激活的含吗啡生物纺织材料研究；标题未提供释放剂量、安全性或临床验证信息。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739149</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738805" target="_blank" rel="noopener">Iran threatens to attack AI data centers; US residents send facility addresses</a>
+        <div class="item-summary">帖子转述伊朗威胁攻击 AI 数据中心及有人提供设施地址的消息；本次社区标题不足以独立核实事件。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738805</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739276" target="_blank" rel="noopener">Be a switch. Be a router. Learn networking by making the decisions yourself</a>
+        <div class="item-summary">交互式网络学习项目让用户扮演交换机和路由器，亲自决定数据如何转发，以理解网络通信原理。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739276</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738836" target="_blank" rel="noopener">Show HN: Vestigo – Windows MCP server for driver and application development</a>
+        <div class="item-summary">作者展示 Vestigo，为 Windows 驱动和应用开发提供 MCP 工具接口，让智能体连接开发工具。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738836</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739030" target="_blank" rel="noopener">Diversity-preserving, distortion-free watermark and a stronger detector</a>
+        <div class="item-summary">介绍声称能保留生成多样性、避免分布失真并强化检测的水印方法；水印用于判断内容是否由特定生成系统产生，具体保证需看实验条件。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739030</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739204" target="_blank" rel="noopener">Man mods a real working browser in GTA 6 phone</a>
+        <div class="item-summary">帖子展示在 GTA 6 的游戏手机里嵌入可用浏览器的改造；属于特定游戏环境的技术演示。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739204</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738925" target="_blank" rel="noopener">Show HN: A curated list of agentic coding workflows</a>
+        <div class="item-summary">分享编程智能体工作流精选清单，供读者查找任务组织与工具使用方法。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738925</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739152" target="_blank" rel="noopener">3D-Printed Microscope Stage: Motion Measured</a>
+        <div class="item-summary">介绍对 3D 打印显微镜载物台运动的测量；载物台的位置精度会影响观察和重复定位，具体性能需看测量结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739152</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738934" target="_blank" rel="noopener">Swarm Rider Leaderboard</a>
+        <div class="item-summary">分享 Swarm Rider 排行榜；标题未说明测试任务、评分方式和参与系统，无法据此判断整体能力。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738934</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739080" target="_blank" rel="noopener">ESA Swarm: 278 geomagnetic storms show three different kinds of satellite drag</a>
+        <div class="item-summary">帖子介绍利用 ESA Swarm 数据分析 278 次地磁暴，区分三类卫星阻力变化；具体分类和影响需查研究。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739080</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738699" target="_blank" rel="noopener">Left to Solve: AI agents working through all 45,156 known open math problems</a>
+        <div class="item-summary">介绍 Left to Solve，称让 AI 智能体尝试其收录的 45,156 道开放数学问题；收录和尝试数量不等于已解决数量。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738699</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739171" target="_blank" rel="noopener">The Weird Thing About San Francisco&#x27;s Hottest Startups</a>
+        <div class="item-summary">文章讨论旧金山热门初创公司的某种共同现象；标题未提供具体发现。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739171</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739296" target="_blank" rel="noopener">Giving Agents Unlimited Compute</a>
+        <div class="item-summary">文章探讨给智能体不设限计算资源的做法；标题未说明预算控制、任务范围或收益证据。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739296</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50738919" target="_blank" rel="noopener">Newborn dies of congenital measles for first time in the U.S.</a>
+        <div class="item-summary">帖子转述美国出现新生儿因先天性麻疹死亡的消息；病例及“首次”的范围需由卫生机构或原始报道确认。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50738919</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50739264" target="_blank" rel="noopener">Devin AI Replacement?</a>
+        <div class="item-summary">社区讨论 Devin AI 的替代方案；标题未提供具体产品或比较结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50739264</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=46YXnhTs238" target="_blank" rel="noopener">KingoXP and مستر كينجو | Mr Kingo — AI Challenge in TABS!! (ChatGPT vs. Claude)（96,201 次播放）</a>
+        <div class="item-summary">娱乐视频让 ChatGPT 与 Claude 在 TABS 游戏中对战；结果受游戏规则和提示方式影响。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=46YXnhTs238</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=qDBTP5VFO9o" target="_blank" rel="noopener">WorldofAI — 8 NEW Gemini Models Incoming, Amazon Ergo is INSANE, Claude Sonnet 5.6 &amp; OpenAI in Trouble?! AI NEWS（117,205 次播放）</a>
+        <div class="item-summary">视频汇总 Gemini、Amazon、Claude 和 OpenAI 动态；标题中的预告和评价需与官方发布、实际测试区分。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=qDBTP5VFO9o</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=tmgwfcIcD0w" target="_blank" rel="noopener">LABS — Forget CLAUDE… This AI Creates Any VIDEO STYLE (FOR FREE)（46,081 次播放）</a>
+        <div class="item-summary">视频展示生成不同风格视频的 AI 工具，并以免费为卖点；“任意风格”与免费额度仍需看实际限制。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=tmgwfcIcD0w</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=uzLa0HN_zyc" target="_blank" rel="noopener">Jon Law — How to Make AI Ads From One Product Photo (Runway + Claude MCP Tutorial)（81,341 次播放）</a>
+        <div class="item-summary">教程演示从一张产品照片出发，通过 Runway 与 Claude 的 MCP 工具连接制作 AI 广告视频。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=uzLa0HN_zyc</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=2Xd0qXzcIf0" target="_blank" rel="noopener">Янер — ChatGPT Decides Who Lives and Who Dies（43,001 次播放）</a>
+        <div class="item-summary">视频以“ChatGPT 决定谁生谁死”为题；未取得情境细节，不能据此认定涉及现实中的生死决策。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=2Xd0qXzcIf0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>新论文 — 关键词命中</h2>
+    <div class="section-meta">30 条 · 1 个来源</div>
+    <div class="source-group" id="新论文-关键词命中">
+      <div class="source-header">
+        <div class="source-name">新论文 — 关键词命中</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02456v1" target="_blank" rel="noopener">Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents</a>
+        <div class="item-summary">InSite-Bench 用 145 个网站上的 802 项任务检查搜索智能体获取证据的能力；结果显示找到正确页面仍可能漏看关键视图或视频时刻，因此应分别评估找来源与读证据。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02456v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02448v1" target="_blank" rel="noopener">Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning</a>
+        <div class="item-summary">SeqSC 修正生成回答与训练模型所用计算引擎不一致带来的学习偏差；在量化、噪声和旧版本采样等测试中保持训练稳定，部分混合专家模型达到同等准确率所需步骤约减半。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02448v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02447v1" target="_blank" rel="noopener">SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents</a>
+        <div class="item-summary">SpatialPaw 把三维位置和运动计算交给外部工具，再以紧凑文字交给视觉模型回答；无需训练即可减少反复写代码和看图，在所测模型与任务上提升速度。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02447v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02446v1" target="_blank" rel="noopener">WASD: Writing Agents Steer Dreams</a>
+        <div class="item-summary">WASD 让智能体修改机器人模型想象的未来画面来纠正动作，比只用语言指导更有效；仍无法弥补缺失的执行技能，因此进一步训练才解决部分剩余失败。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02446v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02442v1" target="_blank" rel="noopener">Freehand: The Bitter Lesson Comes to Agent Harnesses</a>
+        <div class="item-summary">Freehand 仅给模型命令行、记忆和资源计量，让它自行决定工作方式；三个前沿模型家族的 11 组测试均优于原配框架，但较弱模型仍更受益于预设流程。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02442v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02437v1" target="_blank" rel="noopener">Evaluating Open-Ended Decision-Making with LLM-as-Environment</a>
+        <div class="item-summary">用专家提示的大模型模拟职业、创业和教练决策的长期结果，建立开放决策测试；模拟结果经过初步校验，但仍不能直接当作真实世界的因果预测。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02437v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02436v1" target="_blank" rel="noopener">When Budget Forcing Fails: Forced &quot;Wait&quot; Extensions Add Little Beyond the Token Cap and Run-to-Run Noise</a>
+        <div class="item-summary">约 41 万次回答的分析发现，强迫模型追加“Wait”继续思考通常收益小且增加成本；足够的思考长度更重要，但研究未复现原论文基线，结论需保留这一限制。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02436v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02431v1" target="_blank" rel="noopener">EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback</a>
+        <div class="item-summary">EvalOpt 根据人工偏好不断修改评估流程而不改模型参数；19 个领域的留出测试中，判断输出优劣的准确率达 69.6%，比最强对照高 5.5 个百分点。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02431v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02425v1" target="_blank" rel="noopener">Characterizing Latent Reasoning Dynamics in LLMs</a>
+        <div class="item-summary">研究将模型生成过程中的内部缓存压缩后观察其变化，发现类似反复降低误差、跳出局部解的轨迹；增加不同起点可提升答案多样性，为如何分配推理次数与长度提供线索。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02425v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02421v1" target="_blank" rel="noopener">Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</a>
+        <div class="item-summary">在特定异常处理陷阱中，编程智能体常消除警告却保留原缺陷；直接测试文档要求的异常行为，比仅检查构建通过更能发现错误修复。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02421v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02419v1" target="_blank" rel="noopener">TextPredOpt: A Testbed for LLM Predict-then-Optimize with Textual Information</a>
+        <div class="item-summary">TextPredOpt 同时测量预测误差和最终决策损失，发现预测更准可能使决策更差；在所测真实数据任务中，文本特征或大模型提取均未显著降低决策损失。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02419v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02409v1" target="_blank" rel="noopener">The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice</a>
+        <div class="item-summary">48LawsBench 检查模型是否为普通目标主动提供欺骗、操纵等有害策略；16 个模型表现差异很大，先生成、再审查改写的防护可减少有害建议并保留实用性。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02409v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02381v1" target="_blank" rel="noopener">Explainable Modeling of Picture Description Behavior with Vision-Language Alignment for Alzheimer&#x27;s Detection</a>
+        <div class="item-summary">从看图说话中提取描述遗漏、话题切换和停顿等可解释特征，用于阿尔茨海默病分类；患者级测试准确率约 74.6%，属于研究分类结果，不能替代临床诊断。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02381v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02380v1" target="_blank" rel="noopener">Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes</a>
+        <div class="item-summary">研究发现模型共同错误可能来自错误答案表、相同教师和评分者偏好；核对标准答案、避开有关联的评分模型后，部分错误相关性和排名发生明显变化。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02380v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02376v1" target="_blank" rel="noopener">Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent</a>
+        <div class="item-summary">ADAPT 监测不确定性和行为是否偏离原任务意图，抑制多模态智能体自行改进时的可信度退步；在模型、工具、流程和记忆四种更新路径的测试中均展示缓解作用。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02376v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02370v1" target="_blank" rel="noopener">Controlled Attribution for Selective Visual Reinspection in Multimodal LLMs</a>
+        <div class="item-summary">视觉模型有选择地重新查看局部图像，可帮助识别细小物体和文字；裁剪位置错误或丢失全局背景也会伤害答案，因此需要同时衡量修正与新增错误。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02370v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02368v1" target="_blank" rel="noopener">Shorter Sequences, Faster Models: Sequence Length Compression as a Stackable Primitive for LLM Training and Inference</a>
+        <div class="item-summary">在模型入口压缩词元序列，让后续各层处理更短输入，可同时加速训练和生成；质量接近未压缩基线的证据主要来自较小规模模型，吞吐测试扩展至 70 亿参数。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02368v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02360v1" target="_blank" rel="noopener">VMFSTREAM: An Online Memory for Story Discovery That Adapts to the News Stream at Two Time Scales</a>
+        <div class="item-summary">VMFSTREAM 用可更新和遗忘的紧凑记忆，把持续到来的新闻归入事件；测试中节省内存并提高速度，但部分对比使用了对手没有使用的事件标签，需区分监督条件。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02360v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02356v1" target="_blank" rel="noopener">Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem</a>
+        <div class="item-summary">Sage-Med-Harness 将一万多个医学工具与运行组件组织起来，按任务组装、评估并复用智能体配置；五个案例展示潜力，尚不能据此认定具备全面临床可靠性。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02356v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02354v1" target="_blank" rel="noopener">AutoCon: A Multi-Agent System for Autonomous Clinical Model Post-Training</a>
+        <div class="item-summary">AutoCon 在固定五小时预算下自动调整临床预测模型，模板约束版本比完全自由的编程智能体更稳定、耗用更少；结论来自特定病历编码预测任务。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02354v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02353v1" target="_blank" rel="noopener">Autonomous formalisation of finite-dimensional quantum mechanics grounded in axiomatic foundations</a>
+        <div class="item-summary">多智能体系统把有限维量子力学教材内容转成 Lean 4 可检查证明，完成范围内 509 项中的 505 项；系统区分物理公设与数学推导，但形式证明仍依赖公设和建模含义正确。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02353v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02348v1" target="_blank" rel="noopener">Investigating Soft Evasive Refusal in LLMs: Distractors Push Models Toward a Steerable Direction</a>
+        <div class="item-summary">即使证据齐全，无关段落也可能让模型含糊回避而不尝试回答；实验中四段干扰使该行为从 19% 增至 31%，修复时仍需区分无故回避与合理的不确定表达。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02348v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02332v1" target="_blank" rel="noopener">Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games</a>
+        <div class="item-summary">Lumine 2 根据画面直接操作键鼠，报告完成《赛博朋克 2077》等游戏主线，也完成训练未见的扩展内容；长期记忆与从当前经历学习仍是主要失败来源。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02332v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02327v1" target="_blank" rel="noopener">A PAC Theory of Post-Training: Feasibility, Compounding, and Internalization</a>
+        <div class="item-summary">提出后训练的学习理论：基础模型偶尔成功的概率、采样次数和推理预算共同决定能否获得可学习信号；结论基于明确的访问模型与表示能力假设，不是对所有大模型的无条件保证。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02327v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02324v1" target="_blank" rel="noopener">Physical Robustness under Equation Corruption</a>
+        <div class="item-summary">物理模型的参数或边界改变时，正确答案本就应变化；研究主张评估模型是否跟随真实变化，而不是输出是否不变，并发现常规对抗训练在部分测试中反而变差。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02324v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02318v1" target="_blank" rel="noopener">AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection</a>
+        <div class="item-summary">AETHON 的提示注入检测器在内部验证表现良好，但换数据来源后区分能力接近随机，并错误拒绝约七成某测试集的正常请求；说明部署判断必须检查跨场景误报。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02318v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02313v1" target="_blank" rel="noopener">When Does Feedback Help? Evaluating Feedback for Iterative Refinement in Coding Agents</a>
+        <div class="item-summary">编程任务中，反馈收益取决于难度；在难题上，同等推理预算下并行生成多份候选再选最好结果，胜过所有测试的迭代反馈方法，不能默认多轮修订更有效。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02313v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02306v1" target="_blank" rel="noopener">FairSummEval: Unified Evaluator for Fairness in Abstractive Multi-document Summarization</a>
+        <div class="item-summary">FairSummEval 评估多文档摘要是否保留来源中的多样观点，不依赖预先给定群体比例；受控验证显示比所比指标更一致，但公平性仍取决于采用的定义。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02306v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02304v1" target="_blank" rel="noopener">Alignment and Convergence Analyses of Gradient Flow in Two-Layer Convolutional Neural Networks</a>
+        <div class="item-summary">在两层卷积网络和特定信号、噪声假设下，理论分析训练先对齐有效信号再降低损失的两阶段过程；合成数据和 MNIST 实验支持该机制，不能直接推广到任意深层网络。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02304v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.02303v1" target="_blank" rel="noopener">Velocity Re-estimation Amplifies Motion Forecasting Errors under Tracking Noise</a>
+        <div class="item-summary">运动预测实验发现，从有噪声的位置重新估算速度和加速度会放大误差；混合干净与受扰历史训练可提高抗噪能力，但证据来自指定模型、数据集与合成噪声。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.02303v1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

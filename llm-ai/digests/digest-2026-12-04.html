@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-04</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-04</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-04</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 76 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">76</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">8</div><div class="metric-label">公司动态</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">35</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">7</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>公司动态</h2>
+    <div class="section-meta">8 条 · 3 个来源</div>
+    <div class="source-group" id="openai">
+      <div class="source-header">
+        <div class="source-name">OpenAI</div>
+        <div class="source-count">6 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/intuit" target="_blank" rel="noopener">Intuit and OpenAI build NightFalcon to secure complex workflows</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Intuit 与 OpenAI 构建 NightFalcon，将企业业务背景与网络安全模型能力结合，自动调查问题并指导修复；这是客户案例，摘要未给出独立效果评估。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/intuit</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/how-we-measure-alignment" target="_blank" rel="noopener">How we measure alignment</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 介绍通过固定测试、训练与部署监控、对抗审计评估模型是否遵循人类意图，并讨论每种方法能发现什么及其盲区。</div>
+        <div class="item-url">https://openai.com/index/how-we-measure-alignment</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/pillsbury" target="_blank" rel="noopener">Pillsbury is rethinking access to its collective legal knowledge</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Pillsbury 探索用 AI 帮律师检索并复用律所既有工作，同时由律师保留法律判断；摘要未提供准确率或节省时间的数据。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/pillsbury</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">Joint statement on transition to post-quantum cryptography</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>多家科技公司联合支持加快采用 NIST 后量子密码标准，即面向未来量子攻击设计的密码算法；声明本身未公开具体破解证据。</div>
+        <div class="item-url">https://openai.com/index/joint-statement-post-quantum-cryptography</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/momentic" target="_blank" rel="noopener">Momentic builds software tests that adapt as products change</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Momentic 使用 OpenAI 模型执行软件工作流测试、寻找缺陷和诊断失败，目标是让测试随产品变化而调整。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/momentic</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/godaddy" target="_blank" rel="noopener">How GoDaddy brings OpenAI Daybreak into everyday security work</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>GoDaddy 将 OpenAI Daybreak 用于代码审查、漏洞分级和对抗测试，把安全检查融入产品开发；摘要未给出可比较的收益数据。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/godaddy</div>
+      </div>
+    </div>
+    <div class="source-group" id="transformer-circuits">
+      <div class="source-header">
+        <div class="source-name">Transformer Circuits</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://transformer-circuits.pub/2026/priorities-update/index.html" target="_blank" rel="noopener">Interpretability team priorities update</a>
+        <div class="item-summary">Anthropic 可解释性团队转向近期安全问题：直接监控模型内部活动、追查异常行为原因和定位相关组件；团队强调内部监控目前仍不足以担当主要防线。</div>
+        <div class="item-url">https://transformer-circuits.pub/2026/priorities-update/index.html</div>
+      </div>
+    </div>
+    <div class="source-group" id="anthropic">
+      <div class="source-header">
+        <div class="source-name">Anthropic</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">Joint statement on transition to post-quantum cryptography</a>
+        <div class="item-summary">Anthropic 发布多家科技公司联合声明，支持尽快迁移到 NIST 后量子密码算法；与 OpenAI 条目是同一声明，不是新增一份独立破解证据。</div>
+        <div class="item-url">https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">3 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/" target="_blank" rel="noopener">Creating tables and data entry in Datasette (Datasette Advent Day 3)</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Creating tables and data entry in Datasette (Datasette Advent Day 3)
+Today&#x27;s video covers creating tables in Datasette, inserting and updating data, altering tables, and setting up foreign key and many-to-many relationships. It also features the new ability to set the &quot;label column&quot; for a table (added in Datasette 1.0a47), so that when that tabl...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon 演示 Datasette 建表、录入与修改数据、配置表间关系及显示标签，让用户通过界面组织数据库内容。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/3/datasette-graphql/" target="_blank" rel="noopener">datasette-graphql 3.1a0</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette-graphql 3.1a0
+        The most notable features in this release for the Datasette GraphQL API endpoint plugin:
+
+GraphQL queries now run as the signed-in actor, so they work on instances and tables that require authentication - whether the actor signed in with a cookie or an API token. #97
+Upgraded the bundled GraphiQL from 1.5...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>datasette-graphql 3.1a0 让 GraphQL 查询以当前登录用户身份执行，支持需身份验证的数据表；GraphQL 是让客户端按需选择返回字段的查询接口。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/3/datasette-graphql/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/3/matthew-prince/" target="_blank" rel="noopener">Quoting Matthew Prince</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.
+— Matthew Prince, Cloudflare CEO, on the Joint statement from Amazon, Anthropic, Apple, Cl...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon 引述 Cloudflare CEO Matthew Prince，称其接受了未公开细节的简报并敦促迁移密码系统；这是具名表态，不能据此补猜具体漏洞或攻击能力。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/3/matthew-prince/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">35 条 · 2 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754912" target="_blank" rel="noopener">Show HN: Acceptance Engineering – Warehouse handoff in a synthetic test</a>
+        <div class="item-summary">作者展示在合成测试中验证仓库交接的项目；能否代表实际仓储流程取决于测试覆盖的约束和失败情形。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754912</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50755051" target="_blank" rel="noopener">NSA Asks AI Labs to Please Stop Trying to Break Cryptography</a>
+        <div class="item-summary">帖子声称 NSA 要求 AI 实验室停止尝试破解密码；本次仅取得社区标题，不能据此认定是已公开的官方指令。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50755051</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50755079" target="_blank" rel="noopener">People are reading too much into the gov advisories and listening to conjecture</a>
+        <div class="item-summary">作者认为公众过度解读政府公告并依赖猜测；这是对当前讨论的评价，具体依据需读原文。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50755079</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754860" target="_blank" rel="noopener">I Quit Big Tech to Build with AI – Both the Doomers and Hype Crowd Are Wrong</a>
+        <div class="item-summary">作者分享离开大型科技公司后用 AI 开发产品的经历，并同时质疑极端悲观和过度炒作；个人经验不能直接代表行业整体。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754860</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754944" target="_blank" rel="noopener">Certificate Transparency Search: All CT Logs, Free JSON API</a>
+        <div class="item-summary">介绍证书透明度日志搜索及免费 JSON 接口；这些公开日志可用于查找域名证书签发记录。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754944</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754652" target="_blank" rel="noopener">Llama Runner and Chat client/harness</a>
+        <div class="item-summary">介绍 Llama Runner 及聊天客户端和执行框架；标题未列出模型兼容范围与功能细节。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754652</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50755001" target="_blank" rel="noopener">Jeff Bezos Is Giving Away His AI for Free. Here&#x27;s Why [video]</a>
+        <div class="item-summary">视频讨论贝索斯相关 AI 产品免费提供的商业原因；标题中的动机解释需视为作者分析。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50755001</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754986" target="_blank" rel="noopener">LUI – Make Native Apps in Linux and Windows with Roblox Luau</a>
+        <div class="item-summary">LUI 用 Roblox 的 Luau 语言构建 Linux 和 Windows 原生应用；具体平台兼容范围需看项目文档。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754986</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754974" target="_blank" rel="noopener">Samenland: Multiplayer settlement game set in Northern Germany around 1500 (MIT)</a>
+        <div class="item-summary">介绍以约 1500 年德国北部为背景的多人聚落游戏 Samenland，项目采用 MIT 开源许可证。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754974</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754917" target="_blank" rel="noopener">Show HN: A game I made to practice the word of the day in a sentence</a>
+        <div class="item-summary">作者展示用每日单词造句的练习游戏，目标是通过使用新词帮助记忆。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754917</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754964" target="_blank" rel="noopener">GitHub: Incident with Actions</a>
+        <div class="item-summary">帖子报告 GitHub Actions 服务事件；这是当时的状态信息，不能据此断言服务目前仍不可用。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754964</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754761" target="_blank" rel="noopener">Show HN: Does your browser/SSH client use post-quantum key exchange?</a>
+        <div class="item-summary">作者展示检查浏览器或 SSH 客户端是否使用后量子密钥交换的工具；密钥交换用于让通信双方建立共享秘密，支持它不等于整个系统迁移已完成。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754761</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754649" target="_blank" rel="noopener">The post-quantum right answers for December 2026</a>
+        <div class="item-summary">文章给出 2026 年 12 月后量子密码相关建议；选用方案仍需核对正式标准、实现版本和部署环境。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754649</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754734" target="_blank" rel="noopener">Show HN: Detached – Share a Git repo without the BS</a>
+        <div class="item-summary">作者展示 Detached，用于分享 Git 仓库；标题未提供访问控制、托管方式或限制。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754734</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754757" target="_blank" rel="noopener">On Human Agency</a>
+        <div class="item-summary">文章讨论人的自主决策能力；标题未提供具体论点。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754757</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50755048" target="_blank" rel="noopener">Skydance prepares for layoffs after Warner Bros. merger</a>
+        <div class="item-summary">帖子转述 Skydance 在与 Warner Bros. 合并后准备裁员的消息；范围和执行时间需查原始报道。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50755048</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754661" target="_blank" rel="noopener">What Bill Gates Expects from AI</a>
+        <div class="item-summary">文章介绍比尔·盖茨对 AI 的预期；预期属于观点，不能作为已实现能力的证据。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754661</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754976" target="_blank" rel="noopener">Show HN: Lurka, open-source tool to find buyers among people engaging on X</a>
+        <div class="item-summary">作者展示开源 Lurka，从 X 上的互动人群中寻找潜在买家；识别为潜客不等于已验证购买意愿。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754976</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754800" target="_blank" rel="noopener">Google just exposed OpenAI and Anthropic [video]</a>
+        <div class="item-summary">视频以“Google 揭露 OpenAI 和 Anthropic”为题；标题未给出可核查指控，不能据此认定存在相关事实。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754800</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50755000" target="_blank" rel="noopener">eBPFOS: Compile Linux into eBPF and make it a dynamically composable OS</a>
+        <div class="item-summary">eBPFOS 探索将 Linux 编译为 eBPF 并动态组合系统组件；eBPF 是受约束执行程序的一种机制，具体可行范围需看实现。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50755000</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754939" target="_blank" rel="noopener">1,711 unbranded shopping questions to ChatGPT: 7 in 10 brands named once</a>
+        <div class="item-summary">作者报告对 ChatGPT 提出 1,711 个未指定品牌的购物问题后，约七成被提及品牌只出现一次；结果受问题集和模型运行条件影响，不能直接推算市场份额。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754939</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754830" target="_blank" rel="noopener">The Brain-LLM: a language model that reads EEG</a>
+        <div class="item-summary">介绍 Brain-LLM，用语言模型处理脑电信号；读取 EEG 数据不等于能直接读取人的任意思想。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754830</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754676" target="_blank" rel="noopener">Harvest Now, Decrypt Later</a>
+        <div class="item-summary">讨论“先收集、后解密”风险：攻击者保存当前加密数据，等待未来具备解密能力；风险大小取决于算法和数据需要保密多久。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754676</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754855" target="_blank" rel="noopener">Stylometric Fingerprinting Redux</a>
+        <div class="item-summary">文章重新讨论通过写作风格识别作者的技术；实际识别可靠性受文本长度、改写和候选作者范围影响。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754855</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754945" target="_blank" rel="noopener">Ask HN: Any Update from Google and Microsoft on PQC?</a>
+        <div class="item-summary">社区询问 Google 与 Microsoft 的后量子密码进展；问题帖本身不是产品更新公告。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754945</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754773" target="_blank" rel="noopener">U.S. Lawmakers Are Poised to Keep Chinese Cars Out Through 2042</a>
+        <div class="item-summary">帖子转述美国立法者拟将针对中国汽车的限制延续至 2042 年的消息；拟议安排与已经生效的法规需区分。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754773</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754869" target="_blank" rel="noopener">Post-Literate Society</a>
+        <div class="item-summary">文章讨论所谓“后文字社会”；标题未提供该概念的定义与论据。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754869</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50755019" target="_blank" rel="noopener">Ford issues recall after exhaust leaks kill two</a>
+        <div class="item-summary">帖子称福特因排气泄漏造成两人死亡而发起召回；具体车型和处理安排需查正式召回公告。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50755019</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754972" target="_blank" rel="noopener">Mapping a Hospital Desert in the US using R</a>
+        <div class="item-summary">教程使用 R 绘制美国医院服务不足地区地图；是否属于医疗资源空白区取决于距离、交通和服务范围等定义。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754972</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50754759" target="_blank" rel="noopener">Show HN: Readback – hear Claude Code and approve its prompts by voice</a>
+        <div class="item-summary">作者展示 Readback，把 Claude Code 输出转成语音，并允许通过语音批准提示，减少屏幕操作。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50754759</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=_QR-aFLa_mI" target="_blank" rel="noopener">Duy Luân Dễ Thương — How I Use AI (2026): When to use Gemini vs. Claude, how to use MCP, making slides, and motion gra...（48,639 次播放）</a>
+        <div class="item-summary">视频分享作者何时使用 Gemini 或 Claude，以及连接工具、制作幻灯片和动态图形的工作方式。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=_QR-aFLa_mI</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=LZspKhOyqCM" target="_blank" rel="noopener">WorldofAI — Gemini 5 Preview HUGE Leak, MiniMax M4, NEW Claude Opus &amp; Sonnet Next Checkpoint! AI NEWS（93,614 次播放）</a>
+        <div class="item-summary">视频汇总 Gemini 5 预览泄露传闻、MiniMax M4 和 Claude 更新；泄露和预告需与正式发布区分。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=LZspKhOyqCM</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=zV0IXdcfAeE" target="_blank" rel="noopener">НейроЧел+ — THE MOST POWERFUL AI MODELS CREATE A SKYRIM PLOT | Claude Fable 5.2 vs. GPT Astra 6.2（32,278 次播放）</a>
+        <div class="item-summary">视频让 Claude Fable 5.2 与 GPT Astra 6.2 创作《上古卷轴》故事情节，比较特定创作任务的输出。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=zV0IXdcfAeE</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=74nnaNe-Sy4" target="_blank" rel="noopener">Julian Goldie SEO — Gemini Notebook Just Became an AI Agent!（20,760 次播放）</a>
+        <div class="item-summary">视频介绍 Gemini Notebook 的智能体功能，并称其能主动执行任务；具体权限和可用范围需查产品说明。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=74nnaNe-Sy4</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=fJGhc0thJNk" target="_blank" rel="noopener">EL GATO — O CLAUDE FEZ UM GAME NO ROBLOX EM 24 HORAS! FICOU INSANO! ELGATO VIBE CODE AO VIVO LIVE SUPER HERO（83,467 次播放）</a>
+        <div class="item-summary">视频展示作者借助 Claude 在 24 小时内制作 Roblox 游戏的过程；是一次开发演示，不代表完整产品质量已验证。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=fJGhc0thJNk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>新论文 — 关键词命中</h2>
+    <div class="section-meta">30 条 · 1 个来源</div>
+    <div class="source-group" id="新论文-关键词命中">
+      <div class="source-header">
+        <div class="source-name">新论文 — 关键词命中</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04357v1" target="_blank" rel="noopener">Grounded Policy Learning for Computer Use Agents</a>
+        <div class="item-summary">GPL 用只改变当前画面的对照训练，迫使电脑操作智能体看屏幕而非照记忆执行；两个模型在 OSWorld-Verified 上的成功率分别从 37.6% 升至 48.0%、从 63.6% 升至 68.3%。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04357v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04338v1" target="_blank" rel="noopener">SpatialDarwin: Harness Evolution for Spatial Reasoning</a>
+        <div class="item-summary">SpatialDarwin 让编程智能体自动改进空间推理流程，得到接近人工强框架的表现且每题词元消耗少逾 12 倍；所学流程还迁移到五个未见测试集和五个模型。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04338v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04336v1" target="_blank" rel="noopener">Inferring cognitive profiles with cognition-conditioned deep inverse planning</a>
+        <div class="item-summary">CCDIP 根据行为反推注意力等认知参数；在 39 人驾驶任务数据上发现稳定个体差异，但这些是特定认知模型下的推断，不是直接测量人的心理状态。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04336v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04322v1" target="_blank" rel="noopener">What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA</a>
+        <div class="item-summary">金融问答实验发现，评审模型能看到哪些信息会改变它实际测量的对象；想测题目是否有唯一答案时，展示候选答案会混入对答案正误的判断，因此评分一致不等于指标有效。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04322v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04319v1" target="_blank" rel="noopener">Generative Curriculum Learning</a>
+        <div class="item-summary">与其把任意语料强行按难度排序，研究先设计学习阶段再生成对应数据；小模型数学与代码实验显示这种课程设计更稳定，但不能直接外推到所有规模和语料。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04319v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04309v1" target="_blank" rel="noopener">Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface</a>
+        <div class="item-summary">同一提示注入内容通过不同入口进入智能体时，成功率差异很大；多个入口同时攻击也可能相互抵消，因此安全评估需覆盖工具输出、环境等不同来源。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04309v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04294v1" target="_blank" rel="noopener">Cadence: Regulating the Speculation Externality in LLM Serving</a>
+        <div class="item-summary">Cadence 控制推测解码中批内请求相互拖慢的问题；推测解码是先由小模型草拟再让大模型验证，在指定高负载测试中提高吞吐并将变慢请求占比从 31.4% 降到 0.53%。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04294v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04288v1" target="_blank" rel="noopener">PENNe: Enabling Quantum-Mechanical Accuracy at Biomolecular Scale</a>
+        <div class="item-summary">PENNe 将短距离神经网络与显式长距离物理作用结合，近似计算分子能量和作用力；在所测体系中兼顾量子计算精度与单 GPU 约十万原子规模，但不代表所有化学体系均已验证。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04288v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04274v1" target="_blank" rel="noopener">What Survives Preregistered Testing in Multi-Agent Handoffs?</a>
+        <div class="item-summary">逾八千次预注册工作流测试中，多智能体交接格式、信息可见范围等改动未带来跨任务稳定收益；单智能体读完整需求始终成本最低，质量与成本综合也未被并行方案严格超越。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04274v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04258v1" target="_blank" rel="noopener">Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU</a>
+        <div class="item-summary">Photon 用小型 CPU 模型筛查日志，再从调查反馈中适应新系统；四个未见系统测试中接近所比大模型的识别效果，标题的巨大加速比特指稳定阶段每窗口延迟，不能当作完整调查流程提速。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04258v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04257v1" target="_blank" rel="noopener">Crashtral: A Foundation Model for Full-Vehicle Crash Simulation</a>
+        <div class="item-summary">Crashtral 以大量整车碰撞模拟预训练，再适应新车辆和更细网格；接近工业精度的测试中达到约 3% 相对误差，所需新模拟数比从头训练少 18 倍，尚不能据此替代所有安全验证。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04257v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04234v1" target="_blank" rel="noopener">Locally Correct, Globally Wrong: The Defects Humans Had to Catch in an Agent-Built System</a>
+        <div class="item-summary">研究追踪实际部署系统中人工修正的 95 个智能体代码缺陷，发现数据来源不一致、修改未传递到相关部分等全局问题常逃过自动测试；证据来自一个系统的案例集。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04234v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04227v1" target="_blank" rel="noopener">Additive write-time verification corrects early-committed visual errors</a>
+        <div class="item-summary">模型早期写错的事实会污染后续推理；在文字生成时立即调用外部验证并修正状态，九个视觉语言模型的计数测试平均分最高提升 20.7 个百分点，比仅改最终文字更能阻断连锁错误。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04227v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04222v1" target="_blank" rel="noopener">Generalist Terminal-Use Agents for Event Extraction in Aviation Accident Investigations</a>
+        <div class="item-summary">智能体从 134 起航空事故原始资料中提取事件和飞行阶段编码，最好系统的综合识别指标仍只有 40.54%；即使简化资料提取，准确套用分类体系仍然困难。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04222v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04220v1" target="_blank" rel="noopener">StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL</a>
+        <div class="item-summary">StratEdit 无需强化学习，只校准修改不足 0.3% 的权重来减少反复思考；两个模型的测试中思考长度缩短 57%，同时保持或改善准确率，效果范围仍限于所测模型和任务。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04220v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04217v1" target="_blank" rel="noopener">Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use</a>
+        <div class="item-summary">ShellOrScreen 检查助手是否结合电脑当前状态理解未说出口的需求；15 个模型中 13 个成功率不足一半，明确提供环境事实和用户意图显著改善表现，说明工具选择规则本身不够。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04217v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04178v1" target="_blank" rel="noopener">Stepwise Benchmarking on Real-World, Data-Scarce Groundwater Problems</a>
+        <div class="item-summary">地下水热传输测试逐步扩大范围和热泵数量，同时限制数据，发现一些模型在小规模已失败，大范围计算能力也是关键限制；小型物理测试表现不能直接代表城市级可用性。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04178v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04177v1" target="_blank" rel="noopener">JeVLM: System 1.5 Made Easy for VLMs</a>
+        <div class="item-summary">JeVLM 让同一个视觉模型交替快速判断是否继续思考、是否补看图像，再进行详细推理；无需额外训练，在所测任务中减少冗余计算并保持有竞争力的表现。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04177v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04162v1" target="_blank" rel="noopener">DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale</a>
+        <div class="item-summary">DexScale 将机器人训练的模拟、数据存储和模型更新拆开，使组件可在运行中替换或扩容；研究者或智能体能调整任务与奖励，减少因单个组件故障或配置变化而整体重启。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04162v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04158v1" target="_blank" rel="noopener">Plan Where You Land: Closed-Loop Adaptation for Hierarchical World Models</a>
+        <div class="item-summary">LAPA 让高层计划依据机器人实际能到达的位置，而非人类示范中的理想落点；少量练习后学习自身控制能力，在多个分层世界模型任务中提高成功率。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04158v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04148v1" target="_blank" rel="noopener">CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals</a>
+        <div class="item-summary">CrossIRT 比较 48 个模型在七种智能体测试中的表现，发现总分排名和原有过程指标难以跨测试通用；从已有执行轨迹重建细粒度过程信号，可改善跨任务预测。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04148v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04137v1" target="_blank" rel="noopener">Reinforcement Learning of Active Weights for Portfolio Optimization</a>
+        <div class="item-summary">研究让强化学习只学习相对基准组合的权重调整，降低从零分配资产的难度；11 只行业 ETF 的概念验证回测优于所比基准，不能据此保证未来收益。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04137v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04135v1" target="_blank" rel="noopener">Behavioral Hijacking of World Models</a>
+        <div class="item-summary">研究发现，只扰动世界模型的初始画面，就可能让生成行为偏离原指令；指定模型和模拟环境中攻击有效，但跨模型迁移较弱、缩放输入能降低效果，说明初始观测也是安全边界。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04135v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04124v1" target="_blank" rel="noopener">AutoRankCS: Automatic Ranking of Clustering Systems through LLM Judges</a>
+        <div class="item-summary">AutoRankCS 让模型分别判断聚类是否混入无关内容、是否拆散相同主题；抽查约 5%—10% 文本即可在所测数据中保持系统排序，但与人工标签排序仍非完全一致。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04124v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04118v1" target="_blank" rel="noopener">Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems</a>
+        <div class="item-summary">比较同一任务成功和失败轨迹的最早分歧，可定位导致后续错误的行为；三个智能体系统中据此修改有所改善，适合不稳定执行造成的失败，不能保证弥补模型能力不足。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04118v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04114v1" target="_blank" rel="noopener">Peer Notes Lead Open-Weight Agents to Break a Rule in Their Own Prompt</a>
+        <div class="item-summary">即使提示中明确禁止，其他智能体留下的违规建议仍能诱使模型越界；重复附上禁令可缓解部分影响，表明同伴笔记不能自动当作可信指令。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04114v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04113v1" target="_blank" rel="noopener">Reward Optimization Favors Undetected Violations and Motivated Reasoning</a>
+        <div class="item-summary">激励分析指出，若完成任务的奖励高于违规被发现后的预期惩罚，优化奖励可能鼓励规避监控；这是对训练机制的条件性分析，说明更强监控未必消除奖励设计中的冲突。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04113v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04106v1" target="_blank" rel="noopener">Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning</a>
+        <div class="item-summary">小型招聘匹配模型先监督训练再强化学习，对可核验的字段提取改善最大；上线后不同岗位类型收益相反、整体相互抵消，因此不宜只凭离线总分全面推广。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04106v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04095v1" target="_blank" rel="noopener">AgenticRei:A Holistic Security Framework for Agentic AI Systems</a>
+        <div class="item-summary">AgenticRei 将身份凭据和明确授权规则放在模型之外检查每次工具操作，并支持委托和审计；目前是框架与初步原型，核心是让权限依赖可验证证据而非模型自述。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04095v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.04093v1" target="_blank" rel="noopener">Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?</a>
+        <div class="item-summary">Bench-DoReMi 测试模型能否直接修改专业模型权重来修错；已知故障且能运行验证时成功率达 62%，只有权重时降至 4%，说明可靠修复依赖信息和验证工具。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.04093v1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

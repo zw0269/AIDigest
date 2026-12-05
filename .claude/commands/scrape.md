@@ -1,129 +1,89 @@
 ---
-description: 抓取所有信源新增内容 → 补中文翻译 → 渲染 HTML → git commit
+description: 抓取配置信源的新增内容，依据原文补中文摘要，渲染日报 HTML 并 git commit
 ---
+# /scrape — AIDigest 一键抓取
 
-# /scrape — AIDigest 一键抓取流程
+在项目根目录执行：抓取 → 补中文 → 渲染与校验 → git commit。用户调用本技能即授权完整流程，不逐条请求确认；除非明确要求，不 push。
 
-执行 AIDigest 项目的完整日常抓取流程。当用户说"抓取信息"/"跑日报"/"更新 digest"等同义请求时，按下面步骤执行。
+## 默认分析与表达要求
 
-## 步骤
+以第一性原理，从原始需求和问题本质出发，不从惯例或模板出发，并严格、步步推导其中的逻辑。输出说重点，砍掉一切不改变决策的信息。小白可以懂，如果有复杂的知识信息，需要对该信息进行补充解释。
 
-### 1. 抓取（自动去重）
+落实到每条摘要：
+- 从原文识别要解决的问题，依据方法、数据和事实形成结论，保留会改变判断的限制。
+- 只输出必要依据和结论，不强制套固定栏目或展开冗长推演。复杂术语用一句白话说明。
+- 区分事实、作者主张、提案、实验结果与推断；不能把单次演示推广为普遍能力。
+- 标题不够时先补读正文、官方说明或视频描述。无法取得时明确标注信息边界，不猜测细节。付费文章只概括实际取得的公开内容。
+
+## 1. 抓取并检查覆盖
 
 ```bash
 bash scripts/run.sh
 ```
 
-输出形如 `Wrote .../reports/YYYY-MM-DD.md (N new items, 0 errors)`，记下 N 和日期。
-SQLite (`data/seen.sqlite`) 已经处理去重，跑过的不会重复入库。
+以 `config/sources.yaml` 为信源唯一配置。公司来源包括现有 OpenAI、Anthropic、Google DeepMind，以及 DeepSeek、Kimi 资讯和研究、Qwen、智谱 GLM、Grok、Gemini 产品更新。
 
-如果 N == 0：跳到第 5 步报告"无新增"，结束。
+新增官方列表使用 `official` 抓取器，默认只取最近 14 天有日期的条目；Gemini 使用官方 RSS，沿用 RSS 的 14 天窗口。Kimi 资讯使用官网列出的更新日期。Grok 新闻页访问受限时，当前配置使用官方开发者更新日志；智谱使用官方模型与产品发布记录。不要把这些入口的覆盖范围描述成全部公司新闻。
 
-### 1.5 补 GitHub 短描述（写中文前）
+记下本轮新增数和当日累计数。SQLite 已去重，同日重跑会合并当天旧条目。Qwen 文章的 `id` 查询参数、官方更新日志的条目锚点是身份的一部分，不应清掉。
 
-GitHub Trending 的描述就是仓库 About，偶尔极短或为空（如 `git push no-mistakes`），
-只看标题写中文容易臆测出错。跑下面脚本，自动给 **描述短于 30 字** 的 GitHub 条目
-抓 README 正文摘录（拿不到再用 GitHub API 兑底），写到 `reports/YYYY-MM-DD.enrich.md` 旁注：
+检查日志中的 WARNING / ERROR，不能只看末行 `0 errors`：部分旧抓取器会吞掉异常。访问失败必须报告覆盖不完整，不能说该来源没有新增。新官方解析器在结构失效时会报错；列表解析成功但没有近期文章属于正常无新增。
 
-```bash
-./.venv/bin/python scripts/enrich_short_descs.py YYYY-MM-DD   # 可加 --threshold N
-```
+如果本轮新增为 0，且当天已有产物完整，报告无新增及信源失败情况后结束；若前次中断导致摘要或产物缺失，继续补齐当天已有条目。
 
-第 2 步给这些 GitHub 条目写 `manual_summaries` 时，**先读这个旁注**再下笔。
-旁注落在 `reports/`（已 gitignore），不提交、不进 digest。若输出提示 `GitHub API 限流 403`，
-设 `GITHUB_TOKEN` 后重试即可（README 走 raw CDN 一般不受限）。
+## 2. 补中文摘要
 
-### 2. 补中文翻译（CLAUDE.md 规则 6）
+读取 `reports/YYYY-MM-DD.md`，把摘要写入 **`data/translations/YYYY-MM-DD.json`**，保留同日已有内容：
 
-读 `reports/YYYY-MM-DD.md` 看新条目。每条都必须在渲染产物里有 `中文:` 行（包括 arXiv 论文）。
-
-所有翻译写进 `data/translations/YYYY-MM-DD.json`（不存在就新建，存在就读出来加 key 再整体写回，注意保证输出是合法 JSON），结构固定：
 ```json
 {
-  "manual_summaries": {"https://...": "中文摘要...", ...},
-  "translations": {"https://...": "中文翻译...", ...}
+  "manual_summaries": {"完整条目 URL": "中文核心要点"},
+  "translations": {"完整条目 URL": "中文核心要点"}
 }
 ```
-`data/seen.sqlite` 保证同一 URL 只会被抓一次，所以新条目不会跟历史文件的 URL 重复，**不需要**翻旧的 `data/translations/*.json` 查重，直接往当天这个文件里加就行。
 
-- **公司动态 / 个人 Blog（RSS 源）**：用 feedparser 拿到 RSS description（参考 `scripts/build_digest.py` 的 `rss_index()`），写一句中文概括加进 `translations`。
-  - 仅有中文摘要的源（Anthropic、Dario Amodei 等）跳过。
-  - HTML 源（无 RSS description）改加到 `manual_summaries`。
-- **社区动态（GitHub Trending / Hacker News Newest / YouTube AI）**：标题里 GitHub 已经包含英文一句话描述（`owner/repo — desc`，描述过短的见第 1.5 步旁注），HN 只有标题，YouTube 已带「频道 — 标题（XXX,XXX 次播放）」。三者都没有 RSS description，每条都要写一句中文摘要加到 `manual_summaries`，key 是条目 url（GitHub 是 repo 主页、HN 是 `news.ycombinator.com/item?id=N`、YouTube 是 `https://www.youtube.com/watch?v=VID`）。YouTube 标题已含频道和播放量，中文写一句视频核心内容即可。
-- **arXiv 论文**：report 只存了 title/url，必须用 `arxiv` 库按 ID 批量拉 `summary`，再写一句中文核心要点加进 `translations`，key 用完整 `result.entry_id`（含 `v1` 等后缀）。
+- RSS 公司 / 博客：读取 RSS description 或正文，写入 `translations`。可用 `scripts/build_digest.py` 的 `rss_index()`；其缓存截断了长摘要，需要细节时读原文。
+- HTML、官方列表、社区来源：读取可用原文后写入 `manual_summaries`。官方列表中的参数和锚点必须保留在 key 中。中文原文也需要登记摘要，不能因为原文是中文就省略。
+- arXiv：必须用 `arxiv` 库按报告中的 ID 获取 `summary`，根据摘要写中文要点，放入 `translations`。key 使用完整 `result.entry_id`（含版本后缀）。
+- 不再使用过时的 `scripts/data.py`、`TRANSLATIONS` 或 `MANUAL_SUMMARIES` 常量。
 
-快速取 RSS description 的 one-liner：
+批量读取论文摘要示例：
 
-```bash
-.venv/bin/python -c "
-import feedparser, re
-from html import unescape
-f = feedparser.parse('<RSS_FEED_URL>')
-for e in f.entries:
-    if '<URL_KEYWORD>' in e.link:
-        d = getattr(e,'description','') or getattr(e,'summary','')
-        print(e.link); print(unescape(re.sub(r'<[^>]+>','',d)).strip()[:600])
-        break
-"
-```
-
-YouTube 视频如需进一步看 description（决定中文摘要怎么写）：
-
-```bash
-.venv/bin/python -c "
-from yt_dlp import YoutubeDL
-ids = ['VIDEO_ID_1', 'VIDEO_ID_2']  # 从 reports/YYYY-MM-DD.md 复制 watch?v= 后面
-opts = {'quiet': True, 'no_warnings': True, 'skip_download': True}
-with YoutubeDL(opts) as ydl:
-    for vid in ids:
-        info = ydl.extract_info(f'https://www.youtube.com/watch?v={vid}', download=False)
-        print('VID::', vid)
-        print('TITLE::', info.get('title'))
-        print('DESC::', (info.get('description') or '')[:500].replace(chr(10),' '))
-        print('---')
-"
-```
-
-批量取 arXiv abstract 的 one-liner（把所有新论文 ID 喂进去）：
-
-```bash
-.venv/bin/python -c "
+```python
 import arxiv
-ids = ['2605.04039v1', '2605.04036v1']  # 从 reports/YYYY-MM-DD.md 复制 arxiv URL 末尾
+ids = [...]  # 从当日报告取 ID，含 v1 等版本后缀
 client = arxiv.Client(page_size=50, delay_seconds=3, num_retries=3)
-for r in client.results(arxiv.Search(id_list=ids)):
-    print('URL::', r.entry_id)
-    print('TITLE::', r.title.strip().replace(chr(10),' '))
-    print('ABS::', r.summary.strip().replace(chr(10),' '))
-    print('---')
-"
+for result in client.results(arxiv.Search(id_list=ids)):
+    print(result.entry_id, result.title, result.summary)
 ```
 
-### 3. 渲染 HTML
+## 3. 渲染与校验
 
 ```bash
 PYTHONPATH=src ./.venv/bin/python scripts/build_digest.py YYYY-MM-DD
 PYTHONPATH=src ./.venv/bin/python scripts/build_index.py
 ```
 
-抽查产物：`grep -c "中文:" llm-ai/digests/digest-YYYY-MM-DD.md` 必须等于当日条目总数（含论文）。缺了回到第 2 步补。
+验证 Markdown 的 `中文:` 行数、HTML 条目数均等于当日累计条目总数，且每个 URL 有对应中文摘要；缺失先补再渲染。检查日期、来源、重复话题及关键限制是否正确。
 
-### 4. Git commit
-
-只 stage 本次相关文件，不要 `git add -A`：
+改动 `config/sources.yaml` 或项目规则后，还必须运行：
 
 ```bash
-git add llm-ai/index.html \
+./.venv/bin/python scripts/build_sources_rules.py
+```
+
+## 4. 提交与汇报
+
+只 stage 本次相关文件：
+
+```bash
+git add data/translations/YYYY-MM-DD.json \
         llm-ai/digests/digest-YYYY-MM-DD.md \
-        llm-ai/digests/digest-YYYY-MM-DD.html \
-        data/translations/YYYY-MM-DD.json
+        llm-ai/digests/digest-YYYY-MM-DD.html llm-ai/index.html
+git diff --cached --check
 git commit -m "content: 抓取 MM-DD 新增 N 条 ..."
 ```
 
-提交信息沿用 `git log --oneline -10` 中既有风格（`content:` / `docs+content:` 前缀），一句话点出新增条目主题。**不要 push**（除非用户明确要求）。
+信源或规则更新时，把相关源文件与 `llm-ai/sources-and-rules.html` 一起提交。不要提交被忽略的报告、SQLite 或无关文件。
 
-注意：`reports/YYYY-MM-DD.md` 和 `data/seen.sqlite` 在 `.gitignore` 中，不会也不要提交。
-
-### 5. 报告
-
-向用户简短汇报：日期、新增条数、来源、是否写了 data/translations/YYYY-MM-DD.json、commit hash。
+简短汇报日期、本轮新增数（同日补抓另列累计数）、来源构成、中文和渲染校验结果、信源失败限制、commit hash，以及日报链接。

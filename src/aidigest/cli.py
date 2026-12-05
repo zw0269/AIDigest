@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 from .dedupe import canonical_id, dedupe
-from .fetchers import arxiv_fetcher, github_trending, hn_newest, html, rss, youtube
+from .fetchers import arxiv_fetcher, github_trending, hn_newest, html, official, rss, youtube
 from .models import Item
 from .render import render_report
 from .state import State
@@ -84,6 +84,9 @@ def _collect_all(cfg: dict) -> tuple[list[Item], list[str]]:
         try:
             if src["type"] == "rss":
                 items.extend(rss.fetch(src["name"], src["url"], "company", rss_lookback))
+            elif src["type"] == "official":
+                items.extend(official.fetch(src["name"], src["url"], src["parser"],
+                                            "company", src.get("lookback_days", 14)))
             elif src["type"] == "html":
                 items.extend(
                     html.fetch(src["name"], src["url"], src["link_pattern"], "company")
@@ -205,12 +208,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
             try:
                 if src["type"] == "rss":
                     found = len(rss.fetch(src["name"], src["url"], group, rss_lookback))
+                elif src["type"] == "official":
+                    found = len(official.fetch(src["name"], src["url"], src["parser"],
+                                               group, src.get("lookback_days", 14)))
                 else:
                     found = len(
                         html.fetch(src["name"], src["url"], src["link_pattern"], group)
                     )
-                status = "OK " if found else "EMPTY"
-                if not found:
+                status = "OK " if found else ("NO RECENT" if src["type"] == "official" else "EMPTY")
+                if not found and src["type"] != "official":
                     bad += 1
                 print(f"  {status} {src['name']:25s} {found:>3} items  {src['url']}")
             except Exception as e:

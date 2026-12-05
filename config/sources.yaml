@@ -14,6 +14,40 @@ companies:
     url: https://transformer-circuits.pub
     link_pattern: "^\\d{4}/[^/]+/index\\.html$"
 
+  - name: DeepSeek
+    type: official
+    parser: deepseek
+    url: https://api-docs.deepseek.com/updates/
+    lookback_days: 14
+  - name: Kimi News
+    type: official
+    parser: kimi
+    url: https://www.kimi.com/news/
+    lookback_days: 14
+  - name: Kimi Research
+    type: official
+    parser: kimi
+    url: https://www.kimi.com/en/blog/
+    lookback_days: 14
+  - name: Qwen
+    type: official
+    parser: qwen
+    url: https://qwen.ai/api/v2/article/retrieval?type=qwen_ai&language=en-US
+    lookback_days: 14
+  - name: 智谱 GLM
+    type: official
+    parser: zhipu
+    url: https://docs.bigmodel.cn/cn/update/new-releases.md
+    lookback_days: 14
+  - name: Grok
+    type: official
+    parser: grok
+    url: https://docs.grok.com/developers/release-notes
+    lookback_days: 14
+  - name: Google Gemini
+    type: rss
+    url: https://blog.google/innovation-and-ai/products/gemini-app/rss/
+
 individuals:
   - name: Andrej Karpathy
     type: rss

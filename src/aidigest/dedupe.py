@@ -1,5 +1,5 @@
 import re
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 from .models import Item
 
@@ -14,7 +14,18 @@ def canonical_id(url: str) -> str:
     p = urlparse(url)
     host = p.netloc.lower().removeprefix("www.")
     path = p.path.rstrip("/")
-    return f"{host}{path}"
+    identity = f"{host}{path}"
+    if host == "qwen.ai" and path == "/blog":
+        article_id = parse_qs(p.query).get("id")
+        if article_id:
+            identity += "?" + urlencode({"id": article_id[0]})
+    if (host, path) in {
+        ("api-docs.deepseek.com", "/updates"),
+        ("docs.bigmodel.cn", "/cn/update/new-releases"),
+        ("docs.grok.com", "/developers/release-notes"),
+    } and p.fragment:
+        identity += "#" + p.fragment
+    return identity
 
 
 def dedupe(items: list[Item]) -> list[Item]:

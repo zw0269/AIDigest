@@ -161,6 +161,7 @@ def _type_tag(t: str) -> str:
     label = {
         "rss": "RSS",
         "html": "HTML",
+        "official": "官方更新",
         "github_trending": "GitHub Trending",
         "hn_newest": "HN Newest",
         "youtube_search": "YouTube Search",
@@ -168,6 +169,7 @@ def _type_tag(t: str) -> str:
     cls = {
         "rss": "rss",
         "html": "html",
+        "official": "html",
         "github_trending": "gh",
         "hn_newest": "hn",
         "youtube_search": "yt",

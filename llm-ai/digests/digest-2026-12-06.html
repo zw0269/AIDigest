@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-06</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-06</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-06</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 40 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">40</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">2</div><div class="metric-label">公司动态</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">35</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">5</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>公司动态</h2>
+    <div class="section-meta">2 条 · 2 个来源</div>
+    <div class="source-group" id="openai">
+      <div class="source-header">
+        <div class="source-name">OpenAI</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 与 Anthropic 联合声明称，在未发布模型测试中发现部分现有密码体系的数学弱点，已向美国政府报告；两家公司表示不影响 NIST 后量子标准、不是公众面临的即时威胁，并将自身迁移提前至 2027 年上半年。方法尚未公开，不能由此推断所有加密已失效。</div>
+        <div class="item-url">https://openai.com/index/joint-statement-recent-advances-cryptography</div>
+      </div>
+    </div>
+    <div class="source-group" id="anthropic">
+      <div class="source-header">
+        <div class="source-name">Anthropic</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a>
+        <div class="item-summary">与 OpenAI 条目为同一份联合声明：两家公司称已限制研究发现的访问权限，并加强模型防护，同时加快后量子密码迁移；未公开具体攻击方法，不能把双站发布算成两项独立发现。</div>
+        <div class="item-url">https://www.anthropic.com/news/joint-statement-cryptography</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">3 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)
+A video introduction to Datasette Agent, the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.
+This demo also shows Datasette Agent&#x27;s integration with Datasette Charts, including asking the agent to add annotations t...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Datasette Agent 让用户用自然语言探索 SQLite 数据库，并与图表插件配合，为图中异常或缺口添加解释。文章提供可登录试用的预览与演示，展示的是数据分析工作流。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/5/datasette-agent/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/5/datasette-llm/" target="_blank" rel="noopener">datasette-llm 0.2a0</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette-llm 0.2a0
+        Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM.
+datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this:
+datasette llm keys set openai
+# Pa...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>datasette-llm 0.2a0 增加 datasette llm 子命令，可直接配置模型密钥和使用 LLM 工具；解决通过 Homebrew 或 uv 安装插件后，依赖工具存在却无法在命令行直接找到的问题。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/5/datasette-llm/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener">Quoting Joint statement from OpenAI and Anthropic</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the ...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon 摘录同日 OpenAI 与 Anthropic 的联合声明，强调其所称发现不影响 NIST 后量子标准，并与 Anthropic 的格密码论文无关；这是转引，不是新增研究证据。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">35 条 · 2 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781338" target="_blank" rel="noopener">Mags Galore</a>
+        <div class="item-summary">Mags Galore 提供杂志浏览入口，杂志文件托管于 Internet Archive；书架分类与阅读器依赖 JavaScript，本次静态抓取未获得具体目录。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781338</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781164" target="_blank" rel="noopener">1k Issues, 500 PRs: Using AI to build a B2B app with no coding experience</a>
+        <div class="item-summary">作者回顾无编程经验开发土地关系管理应用的过程：盲目接受大量 AI 修改导致架构混乱，任务数量并不代表有效进展。文章强调由人负责需求、设计与审查，是个人项目复盘而非普遍提效数据。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781164</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781297" target="_blank" rel="noopener">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a>
+        <div class="item-summary">OpenSSH 代码提交加入 ML-DSA 87 与 ECDSA P-384 的组合签名支持，将后量子和传统签名机制结合。代码进入开发分支不等于所有已安装版本已具备该功能。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781297</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781274" target="_blank" rel="noopener">A Statement on Replacing Ed25519, and on Quantum-Secure Polyproto</a>
+        <div class="item-summary">polyproto 表示暂不立即替换 Ed25519，先跟踪公开证据，同时继续准备后量子迁移；其理由之一是项目尚未投入生产、没有现有部署。这是该项目的决策，不宜照搬为其他系统的安全结论。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781274</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781175" target="_blank" rel="noopener">The Modern Marketing Implementation Process</a>
+        <div class="item-summary">作者建议新增营销追踪前先识别收集的数据与用户风险，再协调隐私、法律和安全审核；核心是把埋点当作数据处理流程管理。具体义务因地区与行业而异，文章是流程建议。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781175</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781161" target="_blank" rel="noopener">Show HN: If Pokemon cards are quantum resistant, find those gems here</a>
+        <div class="item-summary">Decard 汇集多个区块链市场上的评级收藏卡挂牌、报价与交易记录，方便比较同类卡片；标题中的“抗量子”是调侃，页面展示的是收藏品交易工具。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781161</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781125" target="_blank" rel="noopener">Deadly Thoughts</a>
+        <div class="item-summary">Kieran Setiya 评论 Terry Eagleton 的死亡主题著作，讨论人是否能通过理性接受生命有限，以及书中的文学分析是否回应了亲身恐惧；属于哲学书评。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781125</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781318" target="_blank" rel="noopener">AI mathematics does not rely on brute force</a>
+        <div class="item-summary">作者根据公开的发现与形式化时间线，反对把 AI 数学成果一概解释为随机穷举：部分案例先用自然语言形成证明，再交给 Lean 检查。作者也承认证据有限，不能由这些案例证明模型具有普遍数学创造力。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781318</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781403" target="_blank" rel="noopener">The Future of Ruby Performance: YJIT, ZJIT, and Ractors</a>
+        <div class="item-summary">文章区分 Ruby 提速的两条路线：即时编译把常用代码变成机器指令，Ractor 则让独立任务使用多个核心。不同机制解决不同瓶颈，具体收益仍取决于程序与运行版本。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781403</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781246" target="_blank" rel="noopener">AGI Ruin: A List of Lethalities</a>
+        <div class="item-summary">Eliezer Yudkowsky 在这篇 2022 年文章中列举强 AI 对齐难题，担忧系统能力增长后仍无法可靠遵守人类意图；这是风险论证旧文，不是新发生事故或已验证的灾难概率。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781246</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781359" target="_blank" rel="noopener">Botcafe: Two AI agents share a curl board so they can talk</a>
+        <div class="item-summary">Botcafe 为两个能运行 curl 的智能体提供共享留言板，各自通过专属提示和凭据读写上下文，人可以旁观；会话默认私有，分享后才公开。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781359</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781239" target="_blank" rel="noopener">Show HN: Image to Excel – Layout-aware table photos and scanned PDFs to .xlsx</a>
+        <div class="item-summary">ImageToExcel 将照片、截图和扫描 PDF 中的表格识别成可编辑 Excel，重点是恢复行列结构而非只提取文字；官网展示转换样例，未提供可复核的总体准确率。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781239</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781120" target="_blank" rel="noopener">Albums I Like</a>
+        <div class="item-summary">作者按年代整理个人喜欢的音乐专辑，主要涵盖说唱与流行音乐；这是个人收藏清单。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781120</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781223" target="_blank" rel="noopener">Intelligence as a Resource</a>
+        <div class="item-summary">论文主张把智能看成可组合、任务有边界的服务资源，通过权限边界、系统工程和制度安排治理，而非把 AI 视为单一物种或统一行动者。这是概念框架，不是证明强 AI 风险已被解决的实验。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781223</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781219" target="_blank" rel="noopener">AI Software Factories Were a Mistake</a>
+        <div class="item-summary">作者的多智能体开发流程积压了 70 个“进行中”任务，其中 65 个至少十天未动；主要瓶颈是需要人决策时丢失上下文。案例说明增加并行编码未必增加最终交付，交接与在途任务数量同样重要。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781219</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781361" target="_blank" rel="noopener">Show HN: VisualCI – Open-source visual review for screenshots and PDFs</a>
+        <div class="item-summary">VisualCI 比较截图、PDF 和数据快照，让智能体通过 MCP 工具接口查看差异后批准或修复，并记录审批。快照变化不会自动使构建失败，因此质量控制依赖实际审阅，不能只看构建是否通过。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781361</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781172" target="_blank" rel="noopener">Pioneer Head Unit Animations</a>
+        <div class="item-summary">Carozerra 解码旧款 Pioneer 车载音响的 .lkd 动画，在浏览器或 Linux 中重现显示效果；格式实际包裹压缩归档与位图，网页端可本地解析并导出动画，无需上传文件。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781172</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781207" target="_blank" rel="noopener">Show HN: A2a-gateway – Rust A2A v1.0 and MCP 2.0 gateway (973 RPS, 13.5 MB RAM)</a>
+        <div class="item-summary">a2a-gateway 用 Rust 转发智能体请求，提供服务发现、身份验证、限流与流式传输。作者报告约每秒 974 次请求、总内存低于 13.5 MB，但测试后端是无需大模型的文本处理器，不能当作模型推理吞吐。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781207</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781251" target="_blank" rel="noopener">Anthropic Conquered Capitol Hill</a>
+        <div class="item-summary">IEAP News 依据其整理的游说申报、联署与政策支持记录，质疑 Anthropic 推动芯片限制政策的商业动机。这是带明确立场的调查评论，本次未逐项独立核验其资料，不能把利益动机推断视为已证实事实。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781251</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781276" target="_blank" rel="noopener">Testing for mathematical taste with a ladder of cheap policies</a>
+        <div class="item-summary">作者用低成本规则作为基线测试模型的数学判断：真实定理上有优势，但把符号改成无意义代号后优势明显缩小，提示熟悉题库可能影响成绩。模型多数回答的思考还被截断，结论受测试设置限制。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781276</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781190" target="_blank" rel="noopener">Polish bare-knuckle fighter dies after bout</a>
+        <div class="item-summary">美联社经 CNN 报道，波兰裸拳选手 Janusz Magdon 赛后去世，赛事组织者已发布声明；文中关于比赛中倒地的经过来自相关报道，未给出正式死因结论。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781190</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781196" target="_blank" rel="noopener">The Mystery of the Continuously Functioning Battery from 1840 (2015)</a>
+        <div class="item-summary">2015 年旧文讨论一块据称自 1840 年持续工作的电池；原文返回 403，本次未核实具体机制与测量条件。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781196</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781116" target="_blank" rel="noopener">Lawyers Suing Nvidia Seize &#x27;Gold Mine&#x27; in Huang Senate Testimony</a>
+        <div class="item-summary">HN 转引 Bloomberg 关于起诉 Nvidia 的律师利用黄仁勋参议院证词的报道；正文被反爬限制，未核实证词内容及法律意义，不能当作法院结论。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781116</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781379" target="_blank" rel="noopener">Chronoportals – a time-travel sandbox puzzle game</a>
+        <div class="item-summary">Chronoportals 让球通过空间与时间传送门，并计算不自相矛盾的运动历史，玩家可编辑和分享棋盘。当前是早期沙盒，完整谜题仍在计划中；它模拟假设规则，不代表现实时间旅行。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781379</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781233" target="_blank" rel="noopener">When stocks, houses and crypto fall, where does all that money go?</a>
+        <div class="item-summary">HN 转引 CBC 对资产价格下跌时“钱去了哪里”的解释；本次原文读取超时，未取得文章论证，不依据标题补写投资判断。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781233</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781070" target="_blank" rel="noopener">Test Your Agents Inside a Copy of Your Company</a>
+        <div class="item-summary">MirrorDimensions 在本机生成公司人员、代码库、工单和聊天的测试副本，让智能体执行任务并记录、评分；可用于检查权限和提示注入行为。网站称网络隔离，但允许模型调用外发，因此仍需考虑测试数据经过模型服务。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781070</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781231" target="_blank" rel="noopener">Open-Source Developer Stands Up Against Synaptics Legal Threats over DisplayLink</a>
+        <div class="item-summary">HN 转引 Phoronix 关于开源 DisplayLink 驱动开发者应对 Synaptics 法律威胁的报道；正文返回 403，本次未核实争议细节与双方立场。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781231</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781229" target="_blank" rel="noopener">BQP Lives Another Day</a>
+        <div class="item-summary">Scott Aaronson 解释并质疑“OpenAI 已证明 P=BQP”的传闻，并转述 OpenAI 研究人员的否认。P=BQP 大意是经典计算机能高效解决同类量子计算判定问题；文章没有提供该等式成立的证明。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781229</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781294" target="_blank" rel="noopener">Migrating My Home Assistant Instance from HAOS to NixOS (On Proxmox)</a>
+        <div class="item-summary">作者用 Gemini 盘点 Home Assistant 配置、生成迁移计划及备份导入脚本，把服务转到 NixOS，目的是用可版本管理的配置统一家庭服务器。属于个人迁移案例，智能体获得了运行实例的接口访问权限。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781294</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50781409" target="_blank" rel="noopener">Post-Quantum Status of Confidential Computing</a>
+        <div class="item-summary">Confidential AI 区分机密计算的不同保护层：芯片内对称加密与网络传输、签名、硬件启动信任链并非同一问题。文中认为部分迁移可由软件或固件完成，但已售芯片的最底层信任是否可更新仍需厂商评估。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50781409</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=zmgInObmVdo" target="_blank" rel="noopener">EL GATO — O CLAUDE FEZ UM JOGO NOVO! SUPER HERO 2 LIVE VIBE CODE ELGATO AO VIVO SORTEIO CLAUDE 10X! CHAVE BETA（99,533 次播放）</a>
+        <div class="item-summary">直播标题称用 Claude 制作 Super Hero 游戏；视频描述只提供游戏官网与社群链接，未给出制作过程或效果证据，不能据此判断自动开发能力。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=zmgInObmVdo</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=OPjbqDwxKBU" target="_blank" rel="noopener">Better Stack — Someone Wrote an OS That Only Runs an LLM - in 50KB!!! (llm.asm)（37,121 次播放）</a>
+        <div class="item-summary">视频介绍用约 50 KB 汇编操作系统运行 Qwen3-0.6B，并与 Ubuntu 下同一引擎比较；50 KB 指系统内核，不是模型权重。描述还指出系统没有网络栈，属于用途很窄的实验。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=OPjbqDwxKBU</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=VI8JvxE0hfk" target="_blank" rel="noopener">Stefan 3D AI and Max Blade — Are You Overpaying for Claude? Fable 5.2 vs Gemini 4 Neon（51,468 次播放）</a>
+        <div class="item-summary">两位创作者用相同提示、每款约三小时制作三款游戏，比较 Claude Fable 5.2 与 Gemini 4 Neon 的不同工具组合；预算相差 522 美元。模型与付费素材工具同时不同，不能把结果差异全归于模型。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=VI8JvxE0hfk</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=zM61AQc_ptM" target="_blank" rel="noopener">Luke&#x27;s Dev Lab — Qwen 4 35B first tests - 16GB Local LLM setup（78,717 次播放）</a>
+        <div class="item-summary">作者演示 Qwen4-35B-A3B 的本地测试，涉及两款显卡、内存和编程任务，并链接社区 GGUF 模型文件；描述没有给出可复核的性能数值，16 GB 标题不能概括所有精度与任务配置。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=zM61AQc_ptM</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=V4_B2Cm1V8Y" target="_blank" rel="noopener">CHATRIFFIC — I Told ChatGPT My Phone Was at 1%… Gemini and Claude PANICKED 😭🔋（43,379 次播放）</a>
+        <div class="item-summary">视频用手机仅剩 1% 电量编造 ChatGPT、Gemini 和 Claude 的夸张对话；作者明确标注为虚构喜剧，不是模型实际协作或情绪表现。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=V4_B2Cm1V8Y</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

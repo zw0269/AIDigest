@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-07</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-07</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-07</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 39 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">39</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">1</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">38</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">4</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">1 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/6/datasette-apps/" target="_blank" rel="noopener">Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)
+Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases.
+In this video demo I use Datasette Apps to build a custom dashboard app a...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>想把数据库变成专用小工具，不必另建整套网站：Datasette Apps 让 HTML 和 JavaScript 页面在受限环境中查询已连接的数据库；作者用鹈鹕观测数据演示了定制仪表盘。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/6/datasette-apps/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">38 条 · 3 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789406" target="_blank" rel="noopener">Show HN: FileForge – 85 file tools that run in the browser</a>
+        <div class="item-summary">FileForge 把图片处理、PDF 编辑和格式转换等 85 种工具放进浏览器，文件在本机处理，无需上传到转换网站；大文件受浏览器内存限制，PDF 转 Word 也不保证还原排版。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789406</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789717" target="_blank" rel="noopener">Broadcasters to Encrypt Emergency Messages with DRM [video]</a>
+        <div class="item-summary">Lon.TV 视频质疑广播商把紧急警报纳入 DRM（限制设备解密和播放的数字版权机制），担心不兼容的接收器无法显示警报；本轮依据视频说明，未独立核实其引用的监管文件或测试结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789717</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789523" target="_blank" rel="noopener">Comparing Integers with Multiparty Computation</a>
+        <div class="item-summary">多方安全计算要在不暴露各自数字的情况下判断大小，难点在双方需要交换多少信息；作者比较逐位电路和算术方法，说明减少通信量与减少往返次数存在取舍，适用于隐私排序和机器学习计算。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789523</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789779" target="_blank" rel="noopener">Show HN: Openfile – Free file sharing up to 5 GB, no signup, links never expire</a>
+        <div class="item-summary">Openfile 提供单文件最高 5 GB、一次最多 20 个文件的分享，可生成合集链接或逐文件链接；页面宣称文件不过期，但未取得长期保留条款，不能把这当作永久存储保证。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789779</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789458" target="_blank" rel="noopener">Show HN: WhatUpSF – A web radio app that plays artists performing in SF tonight</a>
+        <div class="item-summary">WhatUpSF 按旧金山音乐场馆当天的演出日程播放相关艺人的音乐，并在地图显示时间和地点；它用“今晚附近有什么演出”帮助发现音乐，无需注册或个性化推荐。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789458</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789612" target="_blank" rel="noopener">Ask HN: Is Facebook Marketplace Down?</a>
+        <div class="item-summary">一名用户报告 Facebook Marketplace 搜索无结果、自己的商品列表也消失，并询问是否有人遇到相同问题；这是故障线索，尚不能证明平台发生全面停机。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789612</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789728" target="_blank" rel="noopener">US appeals court declines to rehear Thomson Reuters AI training case</a>
+        <div class="item-summary">路透社报道标题及公开导语显示，美国上诉法院拒绝重审 Thomson Reuters 与 Ross Intelligence 的 AI 训练争议；原文访问受限，本轮不延伸判断裁定理由或其对其他模型训练案件的适用范围。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789728</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789351" target="_blank" rel="noopener">Email spoofing of Whitehouse.gov on a Sun SPARC in 1997</a>
+        <div class="item-summary">帖子标题回顾 1997 年在 Sun SPARC 电脑上伪造 Whitehouse.gov 发件地址的经历；Facebook 正文未能读取，无法核实过程或结果，也不能据此判断今天该域名的邮件安全。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789351</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789686" target="_blank" rel="noopener">Women Wear High Heels Because We Are Idiots, Says History</a>
+        <div class="item-summary">这篇 2013 年旧文回顾高跟鞋从骑兵稳定脚蹬的工具，转变为欧洲男性贵族的身份符号，再成为女性时尚的过程；重点是用途和性别含义随社会变化，标题中的贬损说法不是研究结论。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789686</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789752" target="_blank" rel="noopener">Trump admin used $300M TikTok settlement to fund DC makeover</a>
+        <div class="item-summary">HN 转引《纽约时报》，标题称特朗普政府把 3 亿美元 TikTok 和解款用于华盛顿改造；原文无法读取，资金来源、流向及依据尚未核实，本条仅登记报道线索。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789752</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789572" target="_blank" rel="noopener">Why Massachusetts Spent $1B to Build a Nearly Empty Train</a>
+        <div class="item-summary">HN 转引《大西洋月刊》，标题质疑马萨诸塞州一项约 10 亿美元铁路投资的低客流；原文无法读取，成本口径、客流数据及原因尚未核实。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789572</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789370" target="_blank" rel="noopener">Show HN: MaaC – Text Music Language and AI-Native Rust DAW with VST3/Clap</a>
+        <div class="item-summary">MaaC 把乐谱、乐器和混音写成文本，便于人和 AI 一起修改、比较版本，再生成音频；它可接入现有音乐插件并冻结音轨以便复现，但仍属实验版本，跨平台输出只保证接近而非逐字节一致。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789370</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789655" target="_blank" rel="noopener">Parched Arizonans demand SpaceX answer data center concerns</a>
+        <div class="item-summary">Courthouse News 报道，亚利桑那州居民要求拟建的 SpaceX Colossus 3 数据中心说明用水、供电和电价影响；核心争议是许可决策前信息不足，居民担忧和企业收益承诺都不等于已经测得的结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789655</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789349" target="_blank" rel="noopener">Show HN: Photonamous – A camera raw editor that sits on top of Google Drive</a>
+        <div class="item-summary">Photonamous 的作者称，工具把 Google Drive 上的相机 RAW 原始照片放到浏览器中编辑，无需额外应用账户或自建后端，且代码开放；本轮读取到项目介绍，未验证画质和大文件性能。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789349</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789740" target="_blank" rel="noopener">Bankers fume about Big Tech&#x27;s AI risk</a>
+        <div class="item-summary">《金融时报》报道银行业对大型科技公司带来的 AI 网络安全风险感到不满；付费正文未取得，本条只保留公开报道主题，不推断具体损失、责任归属或行业成本。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789740</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789720" target="_blank" rel="noopener">How is this not a war</a>
+        <div class="item-summary">链接实际记录的是香港水务署电子申请系统遭未授权访问、五项服务暂停，系统涉及约 1,400 个机构用户；页面未确认攻击者或攻击方式，因此 HN 标题的“战争”表述及 AI 归因均无据可定。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789720</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789583" target="_blank" rel="noopener">The frontier labs are about to hand superintelligence to China</a>
+        <div class="item-summary">作者主张：若实验室尚不能抵御国家级入侵，先做出能自动研究 AI 的系统，反而可能因成果被盗而失去领先；据此建议先加强安全、再推进能力。这是依赖多项假设的政策论证，不是已发生模型失窃的证明。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789583</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789700" target="_blank" rel="noopener">Show HN: MakerMon</a>
+        <div class="item-summary">MakerMon 首个公开版把局域网内的 3D 打印机和数控机床集中监控，提供进度、摄像头和完成告警，无需云账户；目前提供 macOS、Windows 安装包，Linux 尚在计划中，支持范围取决于设备协议。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789700</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789396" target="_blank" rel="noopener">Formally detecting logical errors in US law</a>
+        <div class="item-summary">Lexifina 把美国联邦法规的结构写入 Lean（可自动核验数学证明的语言），查找失效引用、重复编号等问题；证明只覆盖建模后的结构，文字矛盾还需二次阅读确认，不能说机器已证明整部法律语义错误。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789396</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789730" target="_blank" rel="noopener">HSBC scrambles tech staff amid fears of industry cybersecurity crisis</a>
+        <div class="item-summary">Sky News 查阅的内部备忘录称，汇丰把年底前的技术工作转向提升网络防御，并暂停非必要变更；银行强调这是应对 AI 攻击风险的预防措施，并非针对某次已发生的入侵。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789730</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789683" target="_blank" rel="noopener">Show HN: Deeni Islamic companion app meets Duolingo</a>
+        <div class="item-summary">Deeni 将伊斯兰知识学习与日常习惯打卡结合，采用类似多邻国的游戏化界面；目前公开介绍只说明产品形式，未提供学习效果证据。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789683</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789582" target="_blank" rel="noopener">Google Colab Credits Included in Google AI Ultra Aren&#x27;t Usable</a>
+        <div class="item-summary">原 Reddit 帖是一名 Colab Pro 用户抱怨连续几天申请不到高端 GPU，后来连 L4 也无法分配，评论中有类似反馈；它说明部分用户遭遇算力不足，不能据此断言 Google AI Ultra 的所有额度都不可用。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789582</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789627" target="_blank" rel="noopener">Sealing Java Classes in Legacy vs. Modularised Java Systems</a>
+        <div class="item-summary">Java 的 sealed 类用来限定“哪些类可以直接继承它”：传统项目要求这些类处于同一包，模块化项目则允许跨包但必须处于同一命名模块；子类仍可选择开放后续继承。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789627</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789401" target="_blank" rel="noopener">Poo: Get Your Disk Back</a>
+        <div class="item-summary">Poo 面向开发者 Mac 清理构建产物、缓存、模拟器和 AI 留下的工作目录；项目称会检查运行状态、近期使用和未提交改动，清理前供用户审阅、工作目录先备份，要求 macOS 15 或更新版本。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789401</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789368" target="_blank" rel="noopener">Show HN: Open-Source Claude Managed Agents Built on Cloudflare Workers</a>
+        <div class="item-summary">camelRun 为 AI 代理保存历史、文件和运行状态，使其休眠后能继续工作，并可部署到 Cloudflare；项目自测 Claude Managed Agents 接口兼容率为 81%，因此不能把“换地址即可迁移”理解成所有功能都兼容。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789368</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789579" target="_blank" rel="noopener">Economics Simulation (2014)</a>
+        <div class="item-summary">Peter Norvig 的 2014 年模拟展示：即使起点接近平均，随机交易也会形成财富差距，交易规则会改变最终分布；这是简化模型下的结果，不是对现实经济或具体政策效果的验证。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789579</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789690" target="_blank" rel="noopener">ParadeDB: A unified full-text and vector search index for Postgres</a>
+        <div class="item-summary">ParadeDB 把文本、筛选条件和向量（表示内容相似度的数字）放进同一索引，先排除不符合条件的数据，减少无效搜索；当前主要适合少更新的数据集，且对比测试的硬件和准确率不同，不能直接断言比独立向量数据库更快。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789690</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789688" target="_blank" rel="noopener">How to Switch from HTML Minifier Next 9 to HTML Minifier 5</a>
+        <div class="item-summary">HTML Minifier Next 正合并回 HTML Minifier：HM 5.0.0 与 HMN 9.1.1 的选项和输出一致，迁移主要是改包名、命令和配置名；尤其要重命名配置文件，否则旧配置会被静默忽略。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789688</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789677" target="_blank" rel="noopener">Googsrc=AI-UK: Google AI traffic is finally trackable (and it&#x27;s breaking caches)</a>
+        <div class="item-summary">作者观察到 Google 为英国 AI 搜索入口的点击附加 googsrc=ai-uk 参数，可帮助辨认流量来源；它也可能让缓存把同一页面当成多个版本。文章仍不确定分析工具如何归因，带标记的访问不能直接等同于准确的 AI 点击统计。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789677</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50789588" target="_blank" rel="noopener">Gadi Eisenkot set to become Israel&#x27;s next prime minister</a>
+        <div class="item-summary">NPR 报道，Gadi Eisenkot 已宣布取得组建联合政府的足够支持，有望接任以色列总理；报道描述的是组阁进展，不能把“即将上任”写成已经完成就职。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50789588</div>
+      </div>
+    </div>
+    <div class="source-group" id="github-trending">
+      <div class="source-header">
+        <div class="source-name">GitHub Trending</div>
+        <div class="source-count">4 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig /icm-architect — Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one</a>
+        <div class="item-summary">icm-architect 用编号文件夹表示步骤、用 Markdown 文件保存状态，让 AI 按文件组织完成工作；它可新建或整理工作区，并用“没有聊天记忆的代理能否接手”检查结构是否清楚。</div>
+        <div class="item-url">https://github.com/RinDig/icm-architect</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng /openworker</a>
+        <div class="item-summary">OpenWorker 是开放测试中的桌面 AI 助手，也提供开发工具包；可连接云端或本地模型完成资料整理、写作和代码审查，并通过权限审批、操作记录及可选隔离环境控制代理行动。</div>
+        <div class="item-url">https://github.com/andrewyng/openworker</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95 /basalt — Local inference engine optimized for NVIDIA Blackwell</a>
+        <div class="item-summary">Basalt 面向 NVIDIA Blackwell 显卡运行本地大模型，可把显存放不下的“专家”（模型中分工处理输入的子网络）放到系统内存；它提供兼容 OpenAI、Anthropic 的接口，但需要指定硬件与 CUDA 13，不能直接用于任意显卡。</div>
+        <div class="item-url">https://github.com/jesdga95/basalt</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity /Decepticon — Autonomous Hacking Agent for Red Team</a>
+        <div class="item-summary">Decepticon 把多步安全测试串成自主红队流程，供获授权的模拟攻击使用；项目自报在 XBOW 测试中通过 102/104 项，但不能外推为真实系统的成功率。当前开源版仍依赖 Docker 服务，Rust 迁移和桌面应用尚在准备。</div>
+        <div class="item-url">https://github.com/BitterSecurity/Decepticon</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">4 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=KJOUo7mamQs" target="_blank" rel="noopener">Isa Marcial — IT HAS WHATSAPP AND CHATGPT for $35 USD | Full Review（36,294 次播放）</a>
+        <div class="item-summary">这是 Jiditech WATCH E 智能手表评测；标题宣称约 35 美元并支持 WhatsApp、ChatGPT，但取得的视频说明只介绍评测范围，不能据此判断连接方式、订阅成本或实际体验。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=KJOUo7mamQs</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=n4yMBKCmlfU" target="_blank" rel="noopener">WorldofAI — Gemini 4 Cobalt &amp; Gluon, Claude Sonnet 5.6 Next Week, Anthropic Model 5 &amp; Grok 4.8! AI NEWS（85,044 次播放）</a>
+        <div class="item-summary">WorldofAI 汇总 Gemini 4 多个代号、Claude Sonnet 5.6 等模型的泄露消息、演示和发布时间猜测；视频说明明确包含未发布模型传闻，不能把“下周发布”或演示能力视为官方承诺。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=n4yMBKCmlfU</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=35BMGW93zqM" target="_blank" rel="noopener">Ishowfacts — Google AI Pro 18 Months?! New Method | 5TB Storage + Gemini（35,667 次播放）</a>
+        <div class="item-summary">视频声称可通过新方法获得 Google AI Pro 18 个月试用及 5 TB 存储，并把操作材料引向 WhatsApp；这些是第三方说法，未核实官方活动与账户资格，不能当作普遍可领取的优惠。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=35BMGW93zqM</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=QuMcMALeG8I" target="_blank" rel="noopener">AI Search — Cryptography crisis, exotic spheres, Minimax M4, Qwen4 35B, Gemini 4 Live: AI NEWS（178,724 次播放）</a>
+        <div class="item-summary">AI Search 汇总模型、语音、视频与加密研究动态；其中“RSA 已破解”的概括超出了公开联合声明可确认的范围。Anthropic 与 OpenAI 仅称发现部分加密数学弱点，并明确未影响 NIST 后量子标准、对公众无即时威胁（官方说明：https://www.anthropic.com/news/joint-statement-cryptography）。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=QuMcMALeG8I</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

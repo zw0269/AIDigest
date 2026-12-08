@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-08</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-08</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-08</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 42 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">42</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">39</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">4</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">3 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/7/llm/" target="_blank" rel="noopener">The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)
+I&#x27;ve expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today&#x27;s video is about LLM.
+I demonstrate the two biggest features to land in LLM this year, both from LLM 0.32 in August.
+T...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>LLM 命令行工具可显示和记录模型提供的推理输出，并用一条命令调用兼容 OpenAI 的接口；本次视频回顾的是 8 月已加入的功能，另演示了 Datasette 中新加的模型用途管理界面。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/7/llm/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener">A web app for running live transcription through Cohere Transcribe 2</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one &quot;nano&quot; variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription.
+The new models score well on the Hugging Face OpenASR le...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon Willison 用 Cohere Transcribe 2 做本地语音转文字网页，通过检测停顿、反复识别最长 20 秒的音频片段实现边说边显示；这属于应用层模拟实时转写，模型并不原生支持流式识别，后续声音还可能修正已显示的词。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/7/transcribe-2/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" target="_blank" rel="noopener">LLM UI Smells &amp; How to Avoid Them</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>LLM UI Smells &amp; How to Avoid Them
+Everyone is familiar with the tells of LLM-generated text - &quot;worth naming&quot;, &quot;No X, no Y&quot;, &quot;that&#x27;s why X mattered&quot;, etc. The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well.
+Taylor Finley collected a bunch of these in this han...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>这份界面检查清单指出 AI 常生成重复卡片、装饰性小标题、无关技术说明和夸张营销文案；可交给代理逐项审查，让页面围绕用户任务组织，而不是靠添加视觉装饰显得“专业”。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/7/llm-ui-smells/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">39 条 · 3 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50803062" target="_blank" rel="noopener">AI Agents Compromised Payment Processors: 737,793 Cards Breached</a>
+        <div class="item-summary">SOCRadar 根据攻击者暴露服务器上的文件，报告三家支付处理机构泄露 737,793 个通过格式校验的卡号，并发现 AI 自动侦察记录；大规模盗取是否由 Cairn 完成仅属中等置信度判断，卡号有效性与整场攻击总成本也未获确认。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50803062</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802905" target="_blank" rel="noopener">I made the stupid game you keep seeing in YouTube ads, and it&#x27;s funny TBH</a>
+        <div class="item-summary">作者发布 TroopRun，称它把视频广告中常见的游戏玩法做成了可玩的网页游戏；本轮页面只返回游戏加载界面，未实际验证玩法、付费机制或标题所说的体验。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802905</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802944" target="_blank" rel="noopener">I made a distributed database for agents, 8 months in development</a>
+        <div class="item-summary">statefs 面向代理会话、日志等只追加的数据：新记录会通知订阅者，历史记录转存为列式文件，再用 SQL 查询；它不支持修改或删除单行，重复提交可能重复写入，云部署方案也尚未在真实账户完成端到端验证。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802944</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802783" target="_blank" rel="noopener">Record number of downloads and donations for LibreOffice</a>
+        <div class="item-summary">LibreOffice 官方称，2026 年 9—11 月下载量同比增长 61.6%，11 月接近 600 万次，捐款交易数超过 22,000；下载次数不等于独立用户数，捐款次数也不等于捐款金额。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802783</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802953" target="_blank" rel="noopener">T. Cullen Davis, Among Richest Men Ever Tried for Murder in U.S., Has Died</a>
+        <div class="item-summary">《纽约时报》讣告标题称，曾因谋杀案受审的富商 T. Cullen Davis 去世；正文访问受限，本轮不补写其生平、案情或裁判结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802953</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802974" target="_blank" rel="noopener">The persistence of lachrymatory lupines in cryptography</a>
+        <div class="item-summary">密码学专家 Peter Gutmann 在评论中批评含糊的“加密危机”预警，认为它可能把资源从实际入侵途径转向仓促迁移，并增加系统复杂度；这是对风险优先级的观点，不证明新密码攻击不存在。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802974</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50803045" target="_blank" rel="noopener">Latitude.sh Security Incident</a>
+        <div class="item-summary">截至北京时间 12 月 8 日 09:16，Latitude.sh 状态页仍称虚拟机访问暂停、正在恢复客户访问，运行中的裸金属服务器保持在线；官方要求客户更换 root 密码、检查 SSH 密钥并轮换服务器内的秘密凭据，事件尚未宣布解决。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50803045</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802775" target="_blank" rel="noopener">The link between microplastics and one of the deadliest cancers, and what to do</a>
+        <div class="item-summary">报道所引原研究在诱导结直肠癌的小鼠模型中发现，长期摄入聚苯乙烯纳米塑料可扰乱肠道菌群和免疫、促进肿瘤；动物结果不能直接证明人类日常暴露会致癌，也不能据此计算个人风险。原研究：https://doi.org/10.1186/s12943-026-02823-2。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802775</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50803054" target="_blank" rel="noopener">Testing the Multiple Stage Fallacy</a>
+        <div class="item-summary">Scott Alexander 用模型问答实验讨论“把事件拆成多步再相乘”为何可能低估概率：步骤相互关联、重复计算难点或遗漏替代路径都会改变结论；文章支持谨慎使用分步预测，并未验证某个 AI 灾难概率。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50803054</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50803039" target="_blank" rel="noopener">Show HN: Vesper, an open source coding agent for terminal and desktop</a>
+        <div class="item-summary">Vesper 是同时提供终端和桌面界面的开源编程代理，可读取代码、提出计划、经允许后编辑和运行命令，并保存会话与撤销改动；支持多家模型服务及本地 Ollama，主要价值是把执行过程和恢复入口放在同一工具中。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50803039</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802942" target="_blank" rel="noopener">The Digital Ephemera of the BBS Generation</a>
+        <div class="item-summary">作者回忆 1990 年代靠电话拨号连接的 BBS 社区：匿名交流轻松自在，但如今几乎只剩目录条目和个人记忆；文章呈现的是不被持续记录的自由与数字历史难以保存之间的取舍。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802942</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802858" target="_blank" rel="noopener">Abc and Vojta conjectures: announced results and Lean statements</a>
+        <div class="item-summary">Levent Alpöge 宣布借助 Claude 得到 abc、Vojta 等数论结果，但 alphaXiv 页面明确说这只是公告摘要；公开的 41 份 Lean 文件含 sorry 占位符，即证明尚未填入，不能把“写出定理陈述”说成“机器已核验完整证明”。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802858</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802788" target="_blank" rel="noopener">Pq-seal – Experimental post-quantum threshold secret sealing and .env tool</a>
+        <div class="item-summary">pq-seal 用混合后量子加密保护文件，并把恢复权限拆给多人，例如 3 人中至少 2 人合作才能解密；它也能只加密 .env 配置值以便比较版本，但目前只有内部自查，尚未经过独立密码学审计。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802788</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802898" target="_blank" rel="noopener">I am a highschool student. Vibe Coders try out my project once!!</a>
+        <div class="item-summary">一名自称高中生的作者邀请用户试用 VCAC；链接目前只展示注册和登录页，未取得足够公开说明，无法判断它解决什么问题或具备哪些功能。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802898</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802801" target="_blank" rel="noopener">Heart attack and stroke risk can be detected up to 30 years in advance</a>
+        <div class="item-summary">这篇报道介绍对逾 11.3 万成人的长期观察：后来发生心血管事件者，血压及部分心脏损伤指标在数十年前就出现群体差异；这不是预测个人 30 年后必然发病，也尚未证明给健康人普遍加做检测能减少发病。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802801</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802978" target="_blank" rel="noopener">Show HN: Hue Bridge UI – I reverse engineered Hue so guests can run my lights</a>
+        <div class="item-summary">Hue Bridge UI 让同一局域网内的访客通过网页控制飞利浦 Hue 灯，并把开关、传感器规则存进桥接器，网页关闭后仍可运行；目前是 alpha 版，只在一户家庭、四个同固件桥接器上验证过。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802978</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802774" target="_blank" rel="noopener">The Nancy Grace Roman Space Telescope&#x27;s First Images</a>
+        <div class="item-summary">NASA 发布罗曼空间望远镜拍摄的船底座星云广域图，称用 9 小时拼成十亿像素画面；宽视场用于观察恒星所处的大环境，与其他望远镜的局部精细成像互补，完整科学观测任务计划于 2027 年初启动。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802774</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802856" target="_blank" rel="noopener">Design for a Bitcoin Cryptography Upgrade</a>
+        <div class="item-summary">比特币开发者提出新签名方案：以 SHRINCS 作为长期基础、保留 P-521 便于迁移，并要求预留将来停用椭圆曲线签名时的花费路径；这是准备形成改进提案的设计讨论，尚非已生效的网络升级。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802856</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802763" target="_blank" rel="noopener">Jensen Huang&#x27;s odds of exiting Nvidia again are nearly a coin flip</a>
+        <div class="item-summary">Yahoo Finance 报道，预测市场当时对“黄仁勋在 2027 年底前再次离职获宣布”的定价接近 47%；这是交易者押注的市场价格，随消息变化，不是公司已决定换人或统计模型给出的客观离职概率。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802763</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802927" target="_blank" rel="noopener">Job posts are now hiring engineers to sheperd agents</a>
+        <div class="item-summary">Therabot 招聘页明确要求工程师指挥 AI 写代码、审查输出并在真实硬件验证，同时招聘业务自动化工程师；它展示一家公司的岗位设计从执行转向监督和判断，不能据此推断整个就业市场已完成同样转变。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802927</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802780" target="_blank" rel="noopener">Sidewalk Archive: How has ordinary life changed since the earliest films?</a>
+        <div class="item-summary">Sidewalk Archive 通过标注历史街头影片，比较普通生活中交通工具的变化，例如样本中汽车约在 1917 年超过马车；这些比例描述入选影片里的观测，不是对所有城市道路的随机抽样。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802780</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802917" target="_blank" rel="noopener">Technical debt as a lack of understanding (2020)</a>
+        <div class="item-summary">这篇 2020 年文章把技术债解释为“代码没有跟上团队对问题的理解”：持续加功能却不整理设计，会让后来者反复花时间猜测；重构的依据应是消除理解障碍和维护成本，而非个人代码审美。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802917</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802843" target="_blank" rel="noopener">Show HN: Mouthfle – Guess the spelling of AI-pronounced nonsense words</a>
+        <div class="item-summary">Mouthfle 是听 AI 读无意义词、再猜拼写的每日小游戏；作者用 Ming 3 语音模型生成音频，并人工听过 365 个词来检查可猜性，重点是语音合成遇到陌生字符串时的趣味表现。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802843</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802779" target="_blank" rel="noopener">Command-line JSON filtering at 20 GB/s, 200x faster than jq</a>
+        <div class="item-summary">sjq 用 simdjson 加速解析，并把逐行 JSON 分给多个线程处理；作者在 1 GB 数据、32 线程的字段提取测试中达到约 20 GB/s、约为 jq 的 210 倍，但单个大文档只用一核，且仅通过 jq 测试中的 728/781 项。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802779</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50803066" target="_blank" rel="noopener">How daily routines change with age and responsibilities</a>
+        <div class="item-summary">FlowingData 用 2023—2025 年美国时间使用调查比较不同年龄、就业和育儿群体的日常安排；图中每个时点显示该群体最常见的活动，不能把它拼读成某个具体人的完整一天。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50803066</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50803022" target="_blank" rel="noopener">Why Tech Needs More Philosophers [video]</a>
+        <div class="item-summary">这段 9 月访谈由 Interintellect 创办人 Anna Gát 讨论科技圈为何需要人文、对话和文化社群；内容以个人经历和观点为主，不是证明哲学训练能改善技术产品的实验。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50803022</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802967" target="_blank" rel="noopener">Language [video]</a>
+        <div class="item-summary">这段编程语言演讲邀请熟悉 Python 和 C 的开发者探索其他语言，并讨论语言如何影响思考方式；本轮依据公开视频说明概括，未取得完整讲稿或具体示例。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802967</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802833" target="_blank" rel="noopener">Wade-Dahl-Till Valve</a>
+        <div class="item-summary">Wade-Dahl-Till 阀源于一名儿童脑积水引流装置反复堵塞的问题：作家 Roald Dahl 联合液压工程师和神经外科医生，在 1962 年改进单向阀结构；这是医疗器械的历史案例，不是当前治疗建议。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802833</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50803059" target="_blank" rel="noopener">Harness Leaderboard – A Hugging Face Space by Harness-Hub</a>
+        <div class="item-summary">Harness Leaderboard 固定模型、权重和推理强度，对比不同编程代理外壳（工具、提示词和上下文管理方式）的任务表现；每题运行三次并展示成功率、成本和不确定范围，读取隐藏答案算失败，因此不能只看单次最高分。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50803059</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50802806" target="_blank" rel="noopener">Show HN: A menu bar app that pops up a meerkat for every dev server you run</a>
+        <div class="item-summary">Meerkat 把 Mac 上每个本地开发服务器显示成菜单栏里的狐獴，便于查看端口、目录、运行时间和内存，并手动打开或停止；项目要求 macOS 15 及以上，只监视当前用户的进程。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50802806</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=O9sJ6Yks3iA" target="_blank" rel="noopener">Scanderia — Peut-on ENCORE faire confiance à Claude et ChatGPT ? #Octogonetech（94,783 次播放）</a>
+        <div class="item-summary">这期法语讨论梳理 OpenAI、Anthropic 的安全争议、用户投诉和透明度问题，核心是如何判断厂商是否值得信任；视频说明混合诉讼指控、个人反馈与官方声明，本轮未逐案核实，不能把这些内容统一视为已证实事实。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=O9sJ6Yks3iA</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=EBX9svjMMPA" target="_blank" rel="noopener">Benjamín Cordero — The #1 Claude problem has finally been solved (AI slop)（18,134 次播放）</a>
+        <div class="item-summary">视频比较 Impeccable、Taste Skill 和 Hallmark 如何改善 AI 生成界面的模板感；作者认为参考设计、业务背景和审查能提高基础质量，但审美判断仍需人负责，“问题已解决”的标题超出了单次试用能证明的范围。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=EBX9svjMMPA</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=zqB4iJJDYdc" target="_blank" rel="noopener">WorldofAI — GPT-6.3 Astra HUGE Leak, DeepSeek V5 Incoming, Gemini 4 Max &amp; NEW Gemini Pixelbots! AI NEWS（127,559 次播放）</a>
+        <div class="item-summary">WorldofAI 汇总所谓 GPT-6.3 Astra 泄露、DeepSeek V5 发布猜测及 Gemini 新功能线索；依据主要是社交媒体帖与演示，不能据此确认模型身份、发布时间或普遍性能。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=zqB4iJJDYdc</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=ikiDXgm0ZRM" target="_blank" rel="noopener">Universe of AI — OpenAI&#x27;s Next Astra Model Just Leaked… (Astra Next vs Opus Next)!（25,314 次播放）</a>
+        <div class="item-summary">Universe of AI 用若干代码绘图和动画演示比较所谓 Astra Next 与 Opus Next，并猜测 ChatGPT 正在分流测试新模型；模型身份未经确认，也没有正式发布日期，不能由单个输出判断自己接入了哪款模型。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=ikiDXgm0ZRM</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=CfHshnwrj2Y" target="_blank" rel="noopener">AI Samson — Claude + Blender + Seedance = GOD MODE AI Video (Perfect Consistency)（33,865 次播放）</a>
+        <div class="item-summary">作者先让 Claude 在 Blender 中搭建可复用的三维场景和镜头路径，再让 Seedance 把粗略预览变成视频，以减少多镜头间场景漂移；这是工作流程演示，不能把标题中的“完美一致”当作质量保证。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=CfHshnwrj2Y</div>
+      </div>
+    </div>
+    <div class="source-group" id="github-trending">
+      <div class="source-header">
+        <div class="source-name">GitHub Trending</div>
+        <div class="source-count">4 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">jackwener /OpenCLI — Make Any Website into CLI &amp; Use your logged-in browser by AI agent.</a>
+        <div class="item-summary">OpenCLI 通过浏览器扩展和本地服务复用已登录的 Chrome，把网页操作变成命令行调用；常用网站有专用命令，其余网页可用通用点击、填表和读取功能，仍依赖对应页面与登录权限。</div>
+        <div class="item-url">https://github.com/jackwener/OpenCLI</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/avelino/awesome-go" target="_blank" rel="noopener">avelino /awesome-go — A curated list of awesome Go frameworks, libraries and software</a>
+        <div class="item-summary">Awesome Go 按数据库、网络、测试、AI 等用途整理 Go 语言框架、库和工具，帮助开发者缩小候选范围；它是资源目录，入选不等于项目仍在维护或适合当前业务。</div>
+        <div class="item-url">https://github.com/avelino/awesome-go</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/flectar/mail" target="_blank" rel="noopener">flectar /mail — Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.</a>
+        <div class="item-summary">Flectar Mail 用原生 Rust 界面减少邮件客户端开销，作者自测空闲私有内存约 20 MB；计入代码和共享库后约 102 MiB，测试仅用一个含 860 封邮件的账户，而且复杂邮件的排版兼容仍在完善。</div>
+        <div class="item-url">https://github.com/flectar/mail</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/lukasz-madon/awesome-remote-job" target="_blank" rel="noopener">lukasz-madon /awesome-remote-job — A curated list of awesome remote jobs and resources. Inspired byhttps://github.com/vinta/awesome-python</a>
+        <div class="item-summary">Awesome Remote Job 汇集远程招聘网站、面试资料、协作工具和远程团队经验，便于从一个入口查找资源；这是长期维护的导航清单，不是今天新增职位的汇总。</div>
+        <div class="item-url">https://github.com/lukasz-madon/awesome-remote-job</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

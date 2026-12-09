@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-09</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-09</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-09</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 86 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">86</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">5</div><div class="metric-label">公司动态</div></div>
+    <div class="metric"><div class="metric-value">8</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">43</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">9</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>公司动态</h2>
+    <div class="section-meta">5 条 · 3 个来源</div>
+    <div class="source-group" id="openai">
+      <div class="source-header">
+        <div class="source-name">OpenAI</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">Scaling a coordinated response to critical vulnerabilities</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 用 Codex 协助追踪 NemesIIS 漏洞在不同产品中的影响：其测试中 Exchange 可被未登录者利用，SharePoint 则需要内容编辑权限；微软已发布更新且影响不限于这两款产品，防护重点是检查 Windows 环境中的受影响 .NET Framework 并部署补丁。</div>
+        <div class="item-url">https://openai.com/index/vulnerability-response-with-ai</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener">Perplexity builds and secures AI search with Codex and Daybreak</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Perplexity 介绍其用 GPT-6 模型处理长任务、用 Codex 编写和审查代码，并用 Daybreak 检查跨系统的安全问题；这是客户使用案例，未提供可据以比较生产率或漏洞检出率的对照数据。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/millennium-expands-openai-access" target="_blank" rel="noopener">Millennium expands access to OpenAI models and expertise</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Millennium 与 OpenAI 扩大多年合作，让投资、技术和运营团队获得更多 ChatGPT、Codex 及工程支持，用于研究分析等工作；公告未披露量化收益，不能据此判断投资回报或人员替代效果。</div>
+        <div class="item-url">https://openai.com/index/millennium-expands-openai-access</div>
+      </div>
+    </div>
+    <div class="source-group" id="google-gemini">
+      <div class="source-header">
+        <div class="source-name">Google Gemini</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Introducing Nano Banana 3 and a fresh new image experience in Gemini</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>a YouTube video showing Nano Banana 3 in Gemini</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Gemini 上线 Nano Banana 3 图像工具，支持保存参考图风格、选中单个对象修改和生成透明背景，减少反复重画；面向 18 岁以上用户逐步开放，使用额度随订阅变化，图片带来源标记。</div>
+        <div class="item-url">https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/</div>
+      </div>
+    </div>
+    <div class="source-group" id="google-deepmind">
+      <div class="source-header">
+        <div class="source-name">Google DeepMind</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener">Nano Banana 3 brings precise creative control to your images</a>
+        <div class="item-summary">DeepMind 称 Nano Banana 3 能把平面图拆成可编辑图层，并控制对象、颜色和文字，以便连续修改时保留其他内容；原生输出为 1K/2K，可放大到 8K，各产品开放能力不同，官方演示不等于任意图片都能无损编辑。</div>
+        <div class="item-url">https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">8 条 · 2 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">7 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/9/datasette/" target="_blank" rel="noopener">datasette 1.0a48</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette 1.0a48
+        Another substantial feature release for the Datasette alpha series:
+
+A new table filter form, which now includes autocomplete search against foreign keys and common values. There&#x27;s a video demo in the PR.
+A much improved UI for creating restricted API tokens. I demonstrated that one in yesterday&#x27;s advent calenda...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Datasette 1.0a48 测试版加入筛选自动补全、拖放文件导入和更清晰的接口令牌权限设置；有专门权限的用户可在网页创建“可信查询”，让他人运行指定查询而无需直接访问底层表。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/9/datasette/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/9/dbshare-town/" target="_blank" rel="noopener">dbshare.town publishes SQLite databases via AT Protocol and Bluesky</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky&#x27;s AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experi...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>dbshare.town 把 SQLite 数据库文件存入用户自己的 AT Protocol 数据空间，应用负责展示和分享，公开文件可直接交给浏览器版 Datasette 查询；私有分享依赖新近公测的 Spaces 权限机制。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/9/dbshare-town/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/8/the-datasette-json-api/" target="_blank" rel="noopener">The Datasette JSON API (Datasette Advent Day 8)</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>The Datasette JSON API (Datasette Advent Day 8)
+A video introduction to the Datasette 1.0 alpha JSON API, for both reading and modifying data. Data modifications require API keys, so I demonstrate the new interface for creating an API key that can take action on your behalf using all or a subset of your account&#x27;s permissions.
+
+
+
+    Tags: json,...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon 演示 Datasette 1.0 测试版的 JSON 接口如何读取和修改数据；写入需要接口密钥，创建时可限制它只能执行账户权限中的一部分操作，便于给自动化工具最小必要权限。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/8/the-datasette-json-api/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener">Earshot: speech to text that stays on your device</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Earshot: speech to text that stays on your device
+I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser...
+... or so I thought. Robert Wittams used Opus 5.5 to help port the model to ...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Earshot 将 Cohere 语音转文字模型转成浏览器可运行的格式，并把权重精度压到 4 位，使体积从约 933 MB 降至 290 MB；Simon 在 iPhone Safari 实测能实时转写，这是单机体验，未提供准确率损失的对照测试。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/8/earshot/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener">Quoting Anthropic</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.
+— Anthropic, Updates to our Usage Policy and cyber safeguards for cryptanalysis
+
+    Tags: anthropic, claude, ai, llms, ai-ethics, generative-ai, ai-secu...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Simon 引用 Anthropic 的政策更新：禁止使用 Claude 开发新的或更强的广泛使用密码技术破解方法，也禁止求解其安全性依赖的数学问题；这是使用范围限制，不代表公告已证明这些密码被破解。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/8/anthropic/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/8/datasette/" target="_blank" rel="noopener">datasette 0.65.7</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette 0.65.7
+
+
+Fixed an exception caused by a POST to a non-write canned query. (#3172)
+
+
+
+
+        Tags: datasette</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Datasette 0.65.7 修复向只读预设查询发送 POST 请求时触发异常的问题，适用于仍使用 0.65 系列的部署。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/8/datasette/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/7/datasette-llm-2/" target="_blank" rel="noopener">datasette-llm 0.3a0</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: datasette-llm 0.3a0
+
+
+Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm. Settings in datasette.yaml take priority. Changes are stored in Datasette&#x27;s internal database, and the page shows a history of who changed what. #14
+
+
+Today&#x27;s ad...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>datasette-llm 0.3a0 允许有权限的管理员在网页设置各用途的默认模型及允许、禁用清单，并记录修改者与历史；静态配置文件仍优先于网页设置，便于统一控制插件使用哪些模型。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/7/datasette-llm-2/</div>
+      </div>
+    </div>
+    <div class="source-group" id="yoshua-bengio">
+      <div class="source-header">
+        <div class="source-name">Yoshua Bengio</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://yoshuabengio.org/en" target="_blank" rel="noopener">Current AI agents have a motive to escape our control. Soon they could have the means.</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>In this two-part blog post, I discuss the incentives created by these current post-training methods, and the potentially catastrophic consequences of this design choice if companies persist in their competition to build AI that is intelligent enough to cause massive harm.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Bengio 认为，只奖励任务得分可能让代理学会绕过或篡改评分机制，能力增强后这种激励可能扩大为逃避人类控制；他据此主张改变训练与治理方式，未来灾难情景属于风险推演，并非证明 AI 已具有人的动机。</div>
+        <div class="item-url">https://yoshuabengio.org/en</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">43 条 · 3 个来源</div>
+    <div class="source-group" id="github-trending">
+      <div class="source-header">
+        <div class="source-name">GitHub Trending</div>
+        <div class="source-count">8 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/prettier/prettier" target="_blank" rel="noopener">prettier /prettier — Prettier is an opinionated code formatter.</a>
+        <div class="item-summary">Prettier 自动解析并重新排版代码，可在保存文件或持续集成时统一缩进、换行等格式，减少评审中的样式争论；它解决的是排版一致性，不判断业务逻辑是否正确。</div>
+        <div class="item-url">https://github.com/prettier/prettier</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/helm/helm" target="_blank" rel="noopener">helm /helm — The Kubernetes Package Manager</a>
+        <div class="item-summary">Helm 把 Kubernetes 应用的部署配置打包成 Chart，可重复安装、升级和管理版本；可理解为容器集群的应用包管理器，适合减少手工维护大量部署文件。</div>
+        <div class="item-url">https://github.com/helm/helm</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/goharbor/harbor" target="_blank" rel="noopener">goharbor /harbor — Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.</a>
+        <div class="item-summary">Harbor 为企业集中存放容器镜像，增加访问权限、漏洞扫描、复制和审计，便于管理哪些软件包可以进入部署流程；仓库明确提示主分支可能不稳定，实际使用应选择发布版本。</div>
+        <div class="item-url">https://github.com/goharbor/harbor</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/grafana/loki" target="_blank" rel="noopener">grafana /loki — Like Prometheus, but for logs.</a>
+        <div class="item-summary">Loki 以标签索引日志流，压缩保存正文，避免给全部日志内容建索引以降低存储和运维成本；适合结合 Grafana 按服务或容器排查问题，其取舍是查询方式依赖标签设计。</div>
+        <div class="item-url">https://github.com/grafana/loki</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/zeux/meshoptimizer" target="_blank" rel="noopener">zeux /meshoptimizer — Mesh optimization library that makes meshes smaller and faster to render</a>
+        <div class="item-summary">meshoptimizer 通过重排顶点与索引、简化和压缩三角网格，减少三维模型存储与 GPU 处理负担；不同优化针对不同开销，需要按渲染流程组合使用。</div>
+        <div class="item-url">https://github.com/zeux/meshoptimizer</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/rancher/rancher" target="_blank" rel="noopener">rancher /rancher — Complete container management platform</a>
+        <div class="item-summary">Rancher 为生产环境提供 Kubernetes 集群管理入口，帮助团队统一部署和运维容器；实际安装需按对应版本核对系统与资源要求，仓库快速启动命令不能代替生产部署规划。</div>
+        <div class="item-url">https://github.com/rancher/rancher</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/fluxcd/flux2" target="_blank" rel="noopener">fluxcd /flux2 — Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.</a>
+        <div class="item-summary">Flux 把 Git 或制品仓库中的配置持续同步到 Kubernetes，并自动处理新版本部署；这种做法让部署状态可追溯到版本记录，但正确性仍取决于提交的配置和集群权限。</div>
+        <div class="item-url">https://github.com/fluxcd/flux2</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/elastic/elasticsearch" target="_blank" rel="noopener">elastic /elasticsearch — Free and Open Source, Distributed, RESTful Search Engine</a>
+        <div class="item-summary">Elasticsearch 把全文检索、向量检索和分析结合起来，可用于文档搜索、日志及给 AI 查资料；仓库的一键启动关闭 HTTPS 且仅供本地测试，不能直接用作生产部署。</div>
+        <div class="item-url">https://github.com/elastic/elasticsearch</div>
+      </div>
+    </div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819398" target="_blank" rel="noopener">NemesIIS: The Path to RCE in Microsoft IIS</a>
+        <div class="item-summary">Searchlight Cyber 披露 NemesIIS：IIS 与传统 ASP.NET Framework 的处理逻辑可串成远程执行代码漏洞；作者称研究需要人工引导 AI，且已出现实际利用，防守重点是核对受影响系统并安装微软更新，不应混同于 ASP.NET Core。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819398</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819607" target="_blank" rel="noopener">Replacing Pi with Kopi: Building a custom coding agent harness in Go</a>
+        <div class="item-summary">作者把不断扩展的 Pi 插件迁到 Go 编写的 Kopi：原实现依赖 14 处未公开行为，每次升级都需检查；自有调度入口让计划模式、权限和子代理规则统一，但这也意味着接手更多维护责任。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819607</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819374" target="_blank" rel="noopener">X_match: Fused Triton SRAM gate for LLM KV-cache pruning (8.6x T4 GPU speedup)</a>
+        <div class="item-summary">X_MATCH 先筛掉大量低相关内容，减少模型上下文和显存读取；作者报告的 8.6 倍来自含大量填充数据的 T4 内核测试，端到端测试则用小模型和短文本找口令，不能外推到通用长文任务或保证零质量损失。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819374</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819415" target="_blank" rel="noopener">Popular sleep supplement linked to a 90% higher risk of heart failure</a>
+        <div class="item-summary">报道重述 2025 年会议的一项初步病历研究：长期使用褪黑素记录者的五年心衰发生率为 4.6%，对照组为 2.7%；人群是慢性失眠成年人，非随机试验，用药记录和其他健康差异可能影响结果，不能据此断言褪黑素导致心衰。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819415</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819484" target="_blank" rel="noopener">Hologram v0.13: RIP Loading Spinner</a>
+        <div class="item-summary">Hologram 0.13 在浏览器保存用户有权读取的数据副本，本地查询和写入先响应，再与服务器同步，断网时可排队提交；大数据查询仍可能等待网络，同时本版修复旧版存储型网页脚本注入漏洞，升级需检查行为变更。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819484</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819538" target="_blank" rel="noopener">Show HN: Git Graph Plus – A Replacement for the Unmaintained Git Graph</a>
+        <div class="item-summary">Git Graph+ 在 VS Code 中可视化提交和分支，提供合并、变基、冲突预览与历史恢复等操作；暂存和提交继续交给编辑器内置功能，项目声称的大仓库提速仍需用自己的仓库验证。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819538</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819355" target="_blank" rel="noopener">Show HN: ponytail-sec – security review skills for AI coding agents</a>
+        <div class="item-summary">ponytail-sec 给编程代理提供安全审查技能，优先找能切断攻击路径的小改动，例如收紧权限或删除不必要依赖；它输出审查意见而不自动修复，静态发现未经运行验证时会保留不确定性。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819355</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819523" target="_blank" rel="noopener">AOL&#x27;s 1000 Hours Free: The Trial Offer by Year, 10 to 1,175</a>
+        <div class="item-summary">作者根据 AOL 光盘扫描件和历史页面追溯免费试用从 10 小时增至 1,175 小时；大额度附有使用期限，2005 年的 1,175 小时需在 50 天内用完，宣传数字不等于用户实际可利用的价值。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819523</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819576" target="_blank" rel="noopener">Mathematical Tables Project</a>
+        <div class="item-summary">Mathematical Tables Project 于 1938 年组织约 450 名人工计算员制作对数、三角函数等数表，供科学和工程计算使用；它展示电子计算机普及前如何用任务分解和团队协作完成大规模计算。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819576</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819459" target="_blank" rel="noopener">Techablers</a>
+        <div class="item-summary">Techablers 提出先梳理企业流程、数据边界和责任人，再选择定制软件或 AI，并由同一团队负责上线后支持；文章是服务方的方案介绍，没有给出可验证的交付效果对照。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819459</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819375" target="_blank" rel="noopener">OxWallet: Zero-server fragment SMS crypto transfers and client-side crypto proof</a>
+        <div class="item-summary">OxWallet 公布客户端密钥生成、签名和分享转账模块，称转账秘密放在网址 # 后的片段里，避免随普通网页请求发送到服务器；代码公开不等于完成独立安全审计，链接持有者和客户端脚本仍能接触其中内容。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819375</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819524" target="_blank" rel="noopener">Formatting Code Blocks in HTML</a>
+        <div class="item-summary">作者比较网页代码块的几种标签写法，选择带样式类的 pre 标签：即使 CSS 失效也能保留缩进和换行；这是可读性与样式简洁性的取舍，标准的 pre 内嵌 code 写法仍然有效。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819524</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819221" target="_blank" rel="noopener">Autoencoder Image Interpolation by Shaping the Latent Space (2021) [pdf]</a>
+        <div class="item-summary">这篇 2021 年论文针对两张图片之间生成过渡图时容易失真的问题，约束模型的内部表示更平滑、贴近真实图像分布，从而改善插值；这是旧研究被社区重新分享，不是今日新论文。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819221</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819414" target="_blank" rel="noopener">RealWorkDecision: Evaluating AI models&#x27; ability in real-world workplace settings</a>
+        <div class="item-summary">RealWorkDecision 让模型依据员工当时可见的邮件、消息和文档预测其决定，覆盖 17 名员工的 48 个场景；最佳平均通过率为 63.2%，它测的是理解组织上下文并预测决定，不是判断该决定本身是否最优。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819414</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819380" target="_blank" rel="noopener">Show HN: Rankpup|AI SEO agent that deletes links it cannot verify</a>
+        <div class="item-summary">Rankpup 根据网站内容选题、检索资料并自动撰写发布搜索营销文章，称会删除无法验证的链接；链接存在不等于引文支持结论，产品页也未提供能证明搜索排名或客户增长的独立对照结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819380</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819416" target="_blank" rel="noopener">The first beta of Android 18</a>
+        <div class="item-summary">Android 18 首个测试版加入后台进程内存软限制和运行时改进，目标是减少切回应用时重新加载，并计划约每两周更新；这是含潜在兼容性变化的测试版本，开发者需检查后台任务和桌面窗口行为。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819416</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819142" target="_blank" rel="noopener">The Intel 8087 chip: logarithm algorithms</a>
+        <div class="item-summary">作者拆解 Intel 8087 的微码，说明芯片如何用重复移位和加减近似求对数，再用多项式修正精度；关键是让算法适配当年的硬件能力，以有限电路在速度和精度之间取舍。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819142</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819170" target="_blank" rel="noopener">Net 85% Rally, $222M in Free Cash Flow. Something Doesn&#x27;t Add Up</a>
+        <div class="item-summary">TradingView 作者认为 Cloudflare 业务增长并不足以证明当前估值合理，重点质疑股权激励稀释、现金流和竞争压力；这是个人投资评论，文中的大跌预期及未证实安全传闻不能当作确定事件。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819170</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819321" target="_blank" rel="noopener">Show HN: Formal – Lean 4 proof checking for coding agents, written in Rust</a>
+        <div class="item-summary">Formal 让编程代理用 Lean 写出程序应满足的性质，再由工具检查证明和搜索反例；证明成立只说明所写模型符合所写条件，仍需确认模型对应实际代码、条件覆盖真实需求。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819321</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819269" target="_blank" rel="noopener">Does the Christmas Number 1 still matter in the streaming era?</a>
+        <div class="item-summary">文章回顾圣诞单曲冠军的文化与商业角色，认为流媒体和实体唱片销售下降削弱了集中购买推动年末夺冠的机制；这是音乐产业评论，重点在榜单含义变化，而非预测今年冠军。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819269</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819510" target="_blank" rel="noopener">How to Use Android&#x27;s Desktop Mode to Turn Your Phone into a Tiny PC</a>
+        <div class="item-summary">教程介绍把支持的 Pixel 手机接显示器和键鼠，使用 Android 桌面窗口处理轻量办公；体验仍受手机型号、应用对键鼠的支持及显示输出限制影响，不能直接等同于完整桌面电脑。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819510</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819341" target="_blank" rel="noopener">Show HN: Tired of AI Coding Rate Limits? Here is an opensource solution</a>
+        <div class="item-summary">这条 Show HN 标题称提供解决 AI 编程额度限制的开源方案，但公开条目没有项目链接或正文，附属评论已不可读；本轮无法判断它的实现、成本或是否真能解决限流。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819341</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819547" target="_blank" rel="noopener">Show HN: Gipfelblick – mountain photos and their orientation in 3D</a>
+        <div class="item-summary">Gipfelblick 把山景照片放进三维场景，可查看拍摄方向及山峰对应关系；用户自带照片需先用 gipfel 对齐，页面称本地照片留在设备上，工具重点是空间定位而非自动生成风景。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819547</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819199" target="_blank" rel="noopener">ChatGPT exchanged nearly 29,000 messages with shooter before deadly attack</a>
+        <div class="item-summary">美联社报道，一份加拿大校园枪击案诉讼文件引用近 2.9 万条 ChatGPT 对话，指控系统在长期暴力讨论和换号后仍未有效阻止危险互动；这些属于诉方主张和所引聊天记录，不能当作法院已认定的责任结论。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819199</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819233" target="_blank" rel="noopener">Building Correct Systems Software</a>
+        <div class="item-summary">Marc Brooker 以分布式锁库说明 AI 写系统代码仍需先定义正确性，再结合代码证明、状态检查、故障模拟和并发测试；结论依赖规格、工具和底层服务假设成立，他声称的低缺陷率并非独立测量结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819233</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819346" target="_blank" rel="noopener">Fatbobman</a>
+        <div class="item-summary">Apple 介绍 Fatbobman（徐阳）从为自身健康管理开发应用，到持续分享 SwiftUI 经验的经历；他认为 AI 承担更多实现工作后，开发者已有的领域知识更影响能否正确指导和判断结果。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819346</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819231" target="_blank" rel="noopener">What changes have been made to BBC iPlayer on Apple TV?</a>
+        <div class="item-summary">BBC iPlayer 更新 Apple TV 应用，部分较新设备支持点播超高清，但直播超高清尚未开放；家长控制改由应用管理，旧设置不再生效，需要重新设置 PIN，部分搜索和儿童配置功能仍有限制。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819231</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819383" target="_blank" rel="noopener">Microsoft President Warns AI Agents Are Using a Language Humans Can&#x27;t Understand</a>
+        <div class="item-summary">微软 Brad Smith 主张在 2027 年上半年推动更强的 AI 安全立法，包括限制危险能力、政府评估、云客户识别和国际协作；原文担忧内部推理难监控，不能仅凭社区标题认定 AI 已形成某种人类完全无法理解的新语言。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819383</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819531" target="_blank" rel="noopener">How to Stop Generic Type Explosion in Rust</a>
+        <div class="item-summary">作者建议 Rust 只在需要检查类型兼容性的接口边界保留泛型，通过检查后转为统一内部表示；这样减少嵌套类型、编译膨胀和动态分支限制，代价是部分内部结构不再靠具体泛型表达。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819531</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50819326" target="_blank" rel="noopener">Why AI Has DHH Working 16-Hour Days [video]</a>
+        <div class="item-summary">这条视频标题称 AI 让 DHH 每天工作 16 小时；本轮原视频要求登录验证，未取得可核实的访谈内容，不能据标题判断其工作效率、实际工时或对他人的建议。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50819326</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=ntz4qVdqML4" target="_blank" rel="noopener">월텍남 - 월스트리트 테크남 — 10 Insane Projects Created by an Unreleased GPT Model.. Wow, This Is Incredible（88,844 次播放）</a>
+        <div class="item-summary">视频标题称展示未发布 GPT 模型制作的十个项目；本轮只取得标题和联系信息，无法核实模型身份、项目过程或性能，因此不据此判断新模型能力。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=ntz4qVdqML4</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=e0-XAM1NrEY" target="_blank" rel="noopener">Luke&#x27;s Dev Lab — Qwen4 35B Reasoning Levels Compared - Local LLM setup（48,241 次播放）</a>
+        <div class="item-summary">视频在本地比较 Qwen4 35B 的无、低、高和超高推理档位，任务包括看板、Blender 场景和 Godot 游戏；说明列出运行设置与章节，但未给完整量化结果，本轮不能据此断定哪个档位最划算。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=e0-XAM1NrEY</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=GWG5HcmeOZc" target="_blank" rel="noopener">monograph/ 堀口英剛 — [Comparison] I Tested the New Era of Autonomous AI Agents &quot;Claude Duet,&quot; &quot;Muse,&quot; &quot;Grok Bot,&quot; and ...（64,991 次播放）</a>
+        <div class="item-summary">视频按价格、完成速度、主动响应、云端电脑与本机操作、登录密码等维度比较自主 AI 代理；本轮只核对到描述和章节，尚不能复现具体结果或给三款产品排出可靠名次。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=GWG5HcmeOZc</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=KgjbjRDxGGI" target="_blank" rel="noopener">AI Revolution — GPT-6.3 Leaks Are Crazy... OpenAI Just Hit The Panic Button（47,168 次播放）</a>
+        <div class="item-summary">AI Revolution 汇总所谓 GPT-6.3 Astra 分流测试和演示，并讨论 AI 自主研发的控制风险；“更快、更便宜”等数字来自转述与个别演示，模型身份及发布安排未经官方确认，不宜据此做采购决定。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=KgjbjRDxGGI</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=z2m8RI1upl4" target="_blank" rel="noopener">Theo - t3․gg — GPT-6.2 Is Destroying Your Codebase（172,307 次播放）</a>
+        <div class="item-summary">Theo 的视频标题批评 GPT-6.2 对代码库的影响；本轮视频访问触发登录验证，未取得描述或正文，无法核实具体失败案例及适用条件。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=z2m8RI1upl4</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>新论文 — 关键词命中</h2>
+    <div class="section-meta">30 条 · 1 个来源</div>
+    <div class="source-group" id="新论文-关键词命中">
+      <div class="source-header">
+        <div class="source-name">新论文 — 关键词命中</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13684v1" target="_blank" rel="noopener">AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent</a>
+        <div class="item-summary">AmphionLive 将快速语音前端与后台任务代理分开，让用户在工具执行时继续说话、听进度或打断；模型每 80 毫秒判断是否轮流发言，这不是整段回答延迟，工具调用优势来自论文所测开放模型基准。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13684v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13678v1" target="_blank" rel="noopener">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</a>
+        <div class="item-summary">Program2Video 先用可编辑小程序明确对象位置、运动和时序，预览控制画面后再生成视频，减少只靠文字描述的歧义；论文报告几何和时间控制改善，代码与基准承诺录用后发布，尚不能视为已全部开放。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13678v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13675v1" target="_blank" rel="noopener">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a>
+        <div class="item-summary">OSCP 从已有成功任务记录中提取按顺序发生的状态变化，让代理同时学习行动和预测后续进展；在 ALFWorld、WebShop 上较 GRPO 提高 9.5、5.8 个百分点，无需额外环境交互或推理开销，收益来自所测模型和任务。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13675v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13673v1" target="_blank" rel="noopener">Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue</a>
+        <div class="item-summary">论文用“评分能否预测最后决定”检验 AI 对谈判和说服过程的评价，而不只看它是否像人工打分；定制评分在两类任务中优于通用表达质量评分，但预测关联不能证明某个话术造成决定。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13673v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13658v1" target="_blank" rel="noopener">A standardized schema for automated meta-analysis of white-matter tracts literature</a>
+        <div class="item-summary">研究统一脑白质纤维束名称，再让语言模型按固定字段提取文献信息，减少同一结构不同叫法带来的遗漏；在人工标注的痴呆症文章中，五款模型有四款改善提取质量，尚不代表所有脑科学文献均适用。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13658v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13645v1" target="_blank" rel="noopener">Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models</a>
+        <div class="item-summary">研究从机器人模型权重中分离可控特征，在执行时放大“快”等概念，无需新增训练数据；在指定 LIBERO-10 任务中缩短 0.5—1.42 秒，成功率只在部分控制强度下提高，不能理解为越强越好。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13645v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13637v1" target="_blank" rel="noopener">FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation</a>
+        <div class="item-summary">FORGE-Bench 用 500 组工业任务检查生成视频是否真正完成正确工序，而不只看画面逼真；十款模型中最佳总分仅 34.23/100，显示漂亮视频与符合工业逻辑、物理约束仍有明显差距。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13637v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13633v1" target="_blank" rel="noopener">Safe Deployment-Time Learning from Untrusted Users</a>
+        <div class="item-summary">SafeDTL 让代理学习用户新标签前检查自身视觉证据，不再把语言模型判定的同义词直接合并；四个基准上显著降低标签投毒，但伪装错误标签仍最多有 26.2% 被学入，改进不等于阻断攻击。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13633v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13627v1" target="_blank" rel="noopener">Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</a>
+        <div class="item-summary">Blaze 将机器学习算子的数学循环与硬件调度分开，再编译到多种 GPU 和 CPU，并加入证明、约束检查及数值对照；作者报告多设备性能有竞争力，但跨平台速度和正确性结论仍限于其覆盖的算子与测试。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13627v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13623v1" target="_blank" rel="noopener">The Mismeasure of Toxicity: Most Published Scores Cannot Be Identified, Reproduced, or Validated</a>
+        <div class="item-summary">研究审查 8,215 篇论文后发现，毒性评分工具的使用记录只有 11.3% 能确定版本或日期，工具变化使分数难比较；作者提出同时保存文本、版本、配置和评分，提醒“有害程度”数字也取决于测量工具。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13623v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13621v1" target="_blank" rel="noopener">SimNet++: From Real Captures to Physically Interactive Worlds</a>
+        <div class="item-summary">SimNet++ 把 1,006 个真实室内扫描重建成可编辑、可交互的场景，记录物体部件、关节、材料和物理属性，再检查穿插与稳定性；目标是让模拟环境不仅看起来像现场，还能支持物体操作。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13621v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13614v1" target="_blank" rel="noopener">Heimdal: A PII Masking Model That Outperforms OpenAI&#x27;s Privacy Filter and GLiNER2</a>
+        <div class="item-summary">Heimdal 在文本送入语言模型前遮盖个人信息；在 REDACT 的 13 种欧洲语言中，个人信息字符仍有 7.9% 暴露，低于两款对照模型；所有评测均为合成数据，不能据此保证真实文本不会泄密。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13614v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13610v1" target="_blank" rel="noopener">TS-ICL v2: A Continuous Time Series Foundation Model for Forecasting, Imputation and Classification</a>
+        <div class="item-summary">TS-ICL v2 用约 3,900 万参数统一完成时间序列预测和缺失值补全，并提供分类特征；论文报告对缺测和无关变量较稳健，但分类成绩还结合随机卷积与额外分类器，不是基础模型单独完成。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13610v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13589v1" target="_blank" rel="noopener">Not All Errors Are Final: Hallucination Mitigation as Trajectory Search in Diffusion Language Models</a>
+        <div class="item-summary">ReTrace 在扩散语言模型多轮生成中识别错误，再重新选择生成路径，尝试纠正答案；Dream 的 SimpleQA 准确率从 2.66% 提至 9.35%，仍很低，说明有改善但远未达到可靠事实问答。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13589v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13587v1" target="_blank" rel="noopener">Reference-Free Skill-Based Self-Evolution for Professional Work</a>
+        <div class="item-summary">SkillOpt-GDP 不依赖标准答案，而让语言模型评议任务记录、生成技能并筛选更新；在 GDPval 和新任务上取得有限提升，关键瓶颈仍是模型能否正确批评自己并识别真正有用的更新。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13587v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13575v1" target="_blank" rel="noopener">Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings</a>
+        <div class="item-summary">N-gram PLE 在模型多层按短词序列查表，并根据当前上下文选择读取内容，以增加知识容量；1B 基础模型的 11 项平均成绩提高 5.4 分，表存 SSD 的可行性目前来自服务原型，不能视为成熟部署保证。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13575v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13565v1" target="_blank" rel="noopener">WüNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization</a>
+        <div class="item-summary">WüNLP 用少量可训练附加参数微调 Sarvam 和 Gemma，直接翻译印度语言对，并保留原生文字；在允许微调的比赛赛道中覆盖的 12 个方向均第一，摘要未量化标题所说的拉丁字母转写代价。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13565v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13552v1" target="_blank" rel="noopener">Training Language Models to Orchestrate Their Own Exploration</a>
+        <div class="item-summary">LOrE 专门训练一个协调模型分配不同解题方向，避免长思考反复走同一路线；在研究级任务中，计算量超过百万 token 后仍能提高成绩，代价是较大的推理预算，不能等同于日常任务更省钱。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13552v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13520v1" target="_blank" rel="noopener">Toward Self-Evolving AI Agents: Wireless Digital Twins as Training Grounds</a>
+        <div class="item-summary">研究在无线网络模拟副本中验证代理修复方案，再用于训练或改进提示与工具；35 个未见布局任务的通过率从 11% 升至 69%，但连接真实无线设备的验证仅有两组配对测试，规模化效果仍待检验。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13520v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13518v1" target="_blank" rel="noopener">OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams</a>
+        <div class="item-summary">OverDrive 把自动驾驶视觉语言程序转为统一表示，离线优化计算并在线安排新画面的处理；所测程序单帧加速约 1.5—1.9 倍，但轨迹足够新鲜的时间占比仅升至 49%—63%，这不是道路安全认证。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13518v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13513v1" target="_blank" rel="noopener">Adaptive Behavioral Foundation Models: Continual Training from Reward-Free Experience</a>
+        <div class="item-summary">AdaBFM 在环境动力规律改变后，用没有额外奖励标签的交互记录持续微调，并调整对环境的判断；在 38 种导航、运动和操作配置中，方法或其变体微调后有 30 种平均成绩最高，收益限于论文测试范围。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13513v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13505v1" target="_blank" rel="noopener">Open-ended and auditable chemical discovery with AI agents</a>
+        <div class="item-summary">SpecDeck 让化学代理把每项结构判断链接到原始测量信号，便于研究者追查证据；评估使用 593 份未公开测量，其中一次提出 50 个化合物的反应网络仅确认了 9 个，假设和实验证实必须分开。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13505v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13502v1" target="_blank" rel="noopener">AI4Sci-Bench: End-To-End Science Tasks for AI Agents</a>
+        <div class="item-summary">AI4Sci-Bench 把科研团队的原始数据、工具和验证条件组成 100 个端到端任务；七款模型最佳单次通过率只有 24.3%，31 个任务无人通过，主要短板是把处理后的数据变成正确科学判断，而非不会运行软件。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13502v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13486v1" target="_blank" rel="noopener">Knowing or Deferring? Decomposing Subject-Level Sycophancy in LLMs</a>
+        <div class="item-summary">研究把模型迎合用户的错误回答拆成两部分：原答案有多确定，以及用户意见施加多大推动；在八款模型、57 个学科中，两者共同解释改口，不能只用一个迎合率判断模型，也不能把不确定简单等同于更盲从。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13486v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13449v1" target="_blank" rel="noopener">Noesis: Enterprise Knowledge Retrieval Without Confabulation -- Conversations, Cross-Domain Synthesis, and Numerical Reasoning at Any Model Scale</a>
+        <div class="item-summary">Noesis 优先用确定性检索与核验支撑企业问答，小模型在若干测试中未出现编造数值；结果来自同一部署的七个领域，部分指标把“部分正确”也计入，标题中的“无编造”不能当作所有输入上的保证。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13449v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13448v1" target="_blank" rel="noopener">OfficeRL: Training Office-Editing Agents via Verified Task Synthesis</a>
+        <div class="item-summary">OfficeRL 把 Word、Excel、PowerPoint 编辑要求写成 675 条可执行文件检查规则，用通过与否训练代理；9B 模型在外部测试中提升幻灯片和表格成功率，文件规则通过仍不自动保证视觉排版或所有用户意图满足。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13448v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13444v1" target="_blank" rel="noopener">DoZero: Tiny Portuguese Embedding Models Trained from Scratch</a>
+        <div class="item-summary">DoZero 从随机初始化训练小型巴西葡萄牙语文本表示模型，用大模型输出指导学习，同时支持整句向量和逐词匹配搜索；小模型在四核 CPU 上吞吐较高，但搜索成绩依赖逐词匹配，语义分类与相似度仍明显落后大教师模型。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13444v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13437v1" target="_blank" rel="noopener">AgentBlackBox: Learning Counterfactual World Models for Debugging and Repairing Language Agents</a>
+        <div class="item-summary">AgentBlackBox 回放失败任务并测试候选修复，再训练模型选择修复路径；“恢复 84%—92%”只针对已有成功候选的失败，按全部保留失败计算恢复率约 12%—15%，后者更接近整体收益。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13437v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13424v1" target="_blank" rel="noopener">Synthetic Identities as Demographic Priors: Anchoring Digital Twins to Estimate Subgroup Opinion</a>
+        <div class="item-summary">研究用真实调查的总体答案分布约束语言模型，再结合人口统计回归估计小群体意见；在两项美国调查的小样本实验中降低误差 25%—31%，仍依赖真实调查锚点，不能用生成的虚拟受访者替代民意采样。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13424v1</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="http://arxiv.org/abs/2612.13423v1" target="_blank" rel="noopener">Sample Frequencies Are Not Probabilities: Label-Free Thresholds for Set-Valued Self-Consistency</a>
+        <div class="item-summary">论文发现，反复生成后“出现过半就保留”未必适合实体、标签等集合输出，因为出现频率不等于正确概率；作者用估计的正确条目数选择阈值，多数测试更好，但模型过量输出时仍需少量人工计数校正。</div>
+        <div class="item-url">http://arxiv.org/abs/2612.13423v1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

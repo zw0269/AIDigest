@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDigest — 2026-12-15</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f6f5f4;
+  --text: rgba(0,0,0,0.95);
+  --text-muted: #615d59;
+  --text-dim: #a39e98;
+  --blue: #0075de;
+  --blue-active: #005bab;
+  --focus: #097fe8;
+  --badge-bg: #f2f9ff;
+  --badge-text: #097fe8;
+  --whisper: 1px solid rgba(0,0,0,0.1);
+  --shadow-card: rgba(0,0,0,0.04) 0 4px 18px,
+                 rgba(0,0,0,0.027) 0 2.025px 7.84688px,
+                 rgba(0,0,0,0.02) 0 0.8px 2.925px,
+                 rgba(0,0,0,0.01) 0 0.175px 1.04062px;
+  --font: "NotionInter", Inter, -apple-system, system-ui, "Segoe UI", Helvetica,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  color: var(--text); background: var(--bg);
+  font-feature-settings: "lnum", "locl";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.topnav {
+  padding: 20px 24px; border-bottom: var(--whisper);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 500;
+}
+.topnav a.back {
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.topnav a.back:hover { color: var(--blue); }
+
+.hero { padding: 80px 24px 56px; text-align: center; background: var(--bg); }
+.hero-eyebrow {
+  display: inline-block; padding: 4px 10px;
+  background: var(--badge-bg); color: var(--badge-text);
+  border-radius: 9999px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.125px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -2.125px; color: var(--text); margin-bottom: 16px;
+}
+.hero p.lead {
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+  color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 14px 22px; min-width: 120px; box-shadow: var(--shadow-card);
+}
+.metric-value {
+  font-size: 28px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.metric-label {
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  margin-top: 6px; letter-spacing: 0.125px;
+}
+
+section.section { padding: 72px 0; }
+section.section.alt { background: var(--bg-warm); }
+section.section h2 {
+  font-size: 44px; font-weight: 700; line-height: 1.0;
+  letter-spacing: -1.4px; color: var(--text); margin-bottom: 10px;
+}
+section.section .section-meta {
+  font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 40px;
+}
+
+.source-group { margin-bottom: 48px; }
+.source-group:last-child { margin-bottom: 0; }
+.source-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: var(--whisper);
+}
+.source-name {
+  font-size: 24px; font-weight: 700; line-height: 1.23;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.source-count {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.125px;
+  color: var(--badge-text); background: var(--badge-bg);
+  padding: 4px 8px; border-radius: 9999px;
+}
+
+.item {
+  background: var(--bg); border: var(--whisper); border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease;
+}
+.item:hover { box-shadow: var(--shadow-card); }
+section.alt .item { background: var(--bg); }
+.item-title {
+  font-size: 19px; font-weight: 600; line-height: 1.4;
+  letter-spacing: -0.125px; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.item-title:hover { color: var(--blue); text-decoration: none; }
+.item-summary {
+  font-size: 15px; font-weight: 400; line-height: 1.55;
+  color: var(--text-muted); margin-bottom: 6px;
+}
+.item-summary:last-child { margin-bottom: 0; }
+.item-summary.zh {
+  color: var(--text); font-size: 15px;
+  padding-top: 8px; margin-top: 8px;
+  border-top: 1px dashed rgba(0,0,0,0.07);
+}
+.item-summary .lang-tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 0.5px;
+  margin-right: 8px; padding: 1px 5px; border-radius: 3px;
+  background: var(--bg-warm); vertical-align: 2px;
+}
+.item-url {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text-dim); letter-spacing: 0.125px;
+  margin-top: 10px; word-break: break-all;
+}
+
+footer {
+  padding: 48px 24px 64px; border-top: var(--whisper);
+  text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  section.section { padding: 56px 0; }
+  section.section h2 { font-size: 30px; letter-spacing: -0.9px; }
+  .source-name { font-size: 20px; }
+  .item { padding: 14px 16px; }
+  .item-title { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div><a href="../index.html" class="back">← 返回首页</a></div>
+  <div style="color:var(--text-muted)">AIDigest · 2026-12-15</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-eyebrow">2026-12-15</span>
+  <h1>AI 内容摘要</h1>
+  <p class="lead">当日抓取 51 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <div class="hero-meta">
+    <div class="metric"><div class="metric-value">51</div><div class="metric-label">条目总数</div></div>
+    <div class="metric"><div class="metric-value">10</div><div class="metric-label">公司动态</div></div>
+    <div class="metric"><div class="metric-value">3</div><div class="metric-label">个人 Blog</div></div>
+    <div class="metric"><div class="metric-value">38</div><div class="metric-label">社区动态</div></div>
+    <div class="metric"><div class="metric-value">7</div><div class="metric-label">信源</div></div>
+  </div>
+</div>
+
+<section class="section alt">
+  <div class="container">
+    <h2>公司动态</h2>
+    <div class="section-meta">10 条 · 3 个来源</div>
+    <div class="source-group" id="openai">
+      <div class="source-header">
+        <div class="source-name">OpenAI</div>
+        <div class="source-count">7 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/norad-tracks-santa-2026" target="_blank" rel="noopener">OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 与北美防空司令部把三项亲子活动放进 ChatGPT。家庭可从节日工坊进入，设计精灵涂色页、预览自创玩具，或一起改写睡前故事。</div>
+        <div class="item-url">https://openai.com/index/norad-tracks-santa-2026</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/is-insurance-the-answer" target="_blank" rel="noopener">Is insurance the answer?</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>怎样让 AI 安全评估真正影响发布决定？Dean Ball 个人建议让保险公司承担赔付风险，再请独立专家评估，用保费反映风险。前沿模型缺少承保经验，评估机构的独立性仍需监管保障。</div>
+        <div class="item-url">https://openai.com/index/is-insurance-the-answer</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">Meet Skydive</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Skydive 让用户用语音或文字操作 Mac。OpenAI 测试中，整项桌面任务从约 11 分钟缩至 2 分钟，成功率相近。首批面向全球 Business Premium 和欧洲经济区、英国、瑞士以外的 Pro 用户，监听时也消耗额度。</div>
+        <div class="item-url">https://openai.com/index/meet-skydive</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">Preserving human understanding in the age of superintelligence</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>OpenAI 表示，目前不追求让 AI 自行设计、训练并决定采用下一代模型的全自动循环。AI 可以做实验、提方案，但在大规模训练采用新方法前，研究负责人应能解释证据并接受同行质询。如何衡量人是否真正理解，仍在研究中。</div>
+        <div class="item-url">https://openai.com/index/preserving-human-understanding</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/coderabbit-design-production-codex" target="_blank" rel="noopener">At CodeRabbit, a designer turns ideas into software with Codex</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>CodeRabbit 设计师 Isabella Wang 用 Codex 把设计稿变成可操作的预览，修改后直接提交代码供审查。她入职首日就上线了第一处改动。这个案例显示，小幅界面修改可以少一次设计与工程之间的交接。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/coderabbit-design-production-codex</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/mixi-codex" target="_blank" rel="noopener">How teams across MIXI build software with Codex</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>MIXI 用 Codex 在真机上测试手游，也让一名没写过代码的业务员工一天做出机器人温湿度提醒原型。算上采购和组装，约一周才具备试验条件。提醒能否改变住户行为仍在测试。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/mixi-codex</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://openai.com/business/customer-stories/ollive-ai-decisions-api" target="_blank" rel="noopener">Ollive AI keeps agents in check with the Decisions API and Codex</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>客服即使念对了会员号，在核实来电者身份前念出来也会泄露信息。Ollive 把这类先后顺序写成规则，用 Decisions API 检查通话，再用 Codex 测试修复。演示中修复后通过了三次模拟通话。</div>
+        <div class="item-url">https://openai.com/business/customer-stories/ollive-ai-decisions-api</div>
+      </div>
+    </div>
+    <div class="source-group" id="google-gemini">
+      <div class="source-header">
+        <div class="source-name">Google Gemini</div>
+        <div class="source-count">2 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" target="_blank" rel="noopener">The biggest upgrade to Gemini Live yet</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Ask Gemini animation</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Gemini Live 可以边通话边处理多项任务，挂断或锁屏后仍可继续。比如用镜头展示物品，让它整理成表格。Google 正在 Android 和 iOS 免费推送，覆盖 70 多种语言和方言，发邮件等操作按设计会先征得同意。</div>
+        <div class="item-url">https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener">Meet the new Gemini agent, built to stay steps ahead</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Gemini capabilities rendering</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>新版 Gemini Agent 把邮件提醒、排期和跨应用待办放在同一段持续对话里。首批仅向美国、加拿大、澳大利亚和韩国的符合条件用户免费开放。全球推送的是手机版 Gemini Live 的更新。</div>
+        <div class="item-url">https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/</div>
+      </div>
+    </div>
+    <div class="source-group" id="deepseek">
+      <div class="source-header">
+        <div class="source-name">DeepSeek</div>
+        <div class="source-count">1 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 Update</a>
+        <div class="item-summary">DeepSeek 已在网页、应用和 API 更新 V4.1 Flash，原有 deepseek-flash 调用方式和价格不变。新版并行调用工具，减少逐个等待的时间。官方公布的电脑操作得分 83.3 来自 82 个离线任务。</div>
+        <div class="item-url">https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>个人 Blog</h2>
+    <div class="section-meta">3 条 · 1 个来源</div>
+    <div class="source-group" id="simon-willison">
+      <div class="source-header">
+        <div class="source-name">Simon Willison</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/14/refactoring-tables/" target="_blank" rel="noopener">Refactoring tables in Datasette with &quot;extract columns&quot; (Datasette Advent Day 14)</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Refactoring tables in Datasette with &quot;extract columns&quot; (Datasette Advent Day 14)
+Today&#x27;s demo is a feature that I just landed but have not yet released in an alpha - &quot;extract columns&quot; (PR here), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table.
+I...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Datasette 演示了如何把表中反复出现的几列提到独立表，原表只保留对应编号。这样同一份资料只需维护一次。演示时界面代码已合并，尚未随测试版发布。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/14/refactoring-tables/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/14/sarah-drasner/" target="_blank" rel="noopener">Quoting Sarah Drasner</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>AI has changed things: it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...]
+You don&#x27;t need a Google-sized platform team to care anymore. If you&#x27;re building plugin systems, edge compute, multi-client shared logic, or sandboxes for...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>Sarah Drasner 认为，AI 降低了不同语言之间的接入成本，也增加了隔离运行生成代码的需求。开发插件或跨平台应用的团队因此值得重新评估 WebAssembly，它能让同一段程序在多种环境中受限运行。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/14/sarah-drasner/</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://simonwillison.net/2026/Dec/14/sqlite-utils/" target="_blank" rel="noopener">sqlite-utils 4.4</a>
+        <div class="item-summary"><span class="lang-tag">EN</span>Release: sqlite-utils 4.4
+
+table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. (#1064)
+
+That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementa...</div>
+        <div class="item-summary zh"><span class="lang-tag">中文</span>sqlite-utils 4.4 给改表和提取列操作增加了 before_swap。开发者可以等数据复制完，先检查或修改新表，再让它接替旧表，方便在切换前发现问题。</div>
+        <div class="item-url">https://simonwillison.net/2026/Dec/14/sqlite-utils/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>社区动态</h2>
+    <div class="section-meta">38 条 · 3 个来源</div>
+    <div class="source-group" id="hacker-news-newest">
+      <div class="source-header">
+        <div class="source-name">Hacker News Newest</div>
+        <div class="source-count">30 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899411" target="_blank" rel="noopener">PerfCity: A Windows system monitor that grows a city from hardware usage</a>
+        <div class="item-summary">PerfCity 把 Windows 的处理器、内存、磁盘、显卡和网络分别画成城区。持续使用会让建筑逐层变高，约一个月后看天际线就能比较哪些硬件长期繁忙。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899411</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899580" target="_blank" rel="noopener">Show HN: Orquesta-mesh – mesh as code for Claude Code, Codex and your own agents</a>
+        <div class="item-summary">Orquesta Mesh 让使用不同编程助手的团队在同一代码库协作。配置文件规定谁可以向谁提出哪类请求，每次交接带上已作决定、未解决问题和代码差异，接手者少做一次背景调查。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899580</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899309" target="_blank" rel="noopener">How US and Chinese LLMs Build on Each Other</a>
+        <div class="item-summary">社区转发了 Raschka 12 月 12 日的文章。公开部分用词语相对位置的编码方法为例，追踪中美团队怎样借鉴设计。图中实线有直接引用依据，虚线只表示设计相似。文章未系统比较训练方法。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899309</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899544" target="_blank" rel="noopener">Show HN: Rewriting Nginx/OpenResty in C++23 for Higher Performance</a>
+        <div class="item-summary">Fiber Gateway 用 C++23 实现转发网络请求的网关。项目自测中，部分负载下最慢的一批请求明显加快，但换到某些大文件传输场景优势就消失了。测试在单机环境进行，选型时要看自己的流量构成。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899544</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899545" target="_blank" rel="noopener">Show HN: ChalkPair – a real-time meeting room in Phoenix LiveView, $0/month</a>
+        <div class="item-summary">ChalkPair 给顾问和客户提供固定的视频会议室、共享白板和历次决定记录。标题中的零月费依赖免费托管条件，闲置 15 分钟后服务会休眠，唤醒约需一分钟，正式发送登录链接还需邮件服务。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899545</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899390" target="_blank" rel="noopener">The Pro-Chinese Communists Guiding the Data-Center Revolt</a>
+        <div class="item-summary">《大西洋》公开摘录报道，美国社会主义与解放党参与了多地反对建设数据中心的活动。摘录能说明该组织参与过部分行动，无法据此判断各地居民的反对动机或整个运动由谁主导。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899390</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899301" target="_blank" rel="noopener">These Are the Volcanoes to Worry About [video]</a>
+        <div class="item-summary">视频用两个条件筛出八座火山，要求自 1500 年以来曾单次喷发造成至少千人死亡，且如今周边 30 公里住有超过百万人。这个筛法突出潜在受影响人数，不能预测下一次喷发时间。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899301</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899547" target="_blank" rel="noopener">Proton Launches open source Lumo Code zero knowledge coding agent</a>
+        <div class="item-summary">Proton 开源了编程助手 Lumo Code，并推出兼容 OpenAI 调用方式的接口。Proton 表示，存入 Lumo 账号的会话经过加密，连它也无法读取。若改接其他云端模型，请求受对方的数据政策约束。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899547</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899439" target="_blank" rel="noopener">RSI-Exam 1.0 Benchmarking Recursive Self-Improvement Through Executable Research</a>
+        <div class="item-summary">RSI-Exam 让 AI 花数小时改进解题方法或围绕固定模型的工具流程，再用未见数据验收。80 项任务中榜首得 48.7 分，参考解法定为 60 分。分数衡量改进幅度，不能解读为答对了 48.7% 的题。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899439</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899414" target="_blank" rel="noopener">Vaught&#x27;s Conjecture Is False</a>
+        <div class="item-summary">Vaught 猜想关心同一组逻辑规则能描述多少种本质不同的可数结构。作者称可把另一套逻辑中的反例转到一阶逻辑，并提供 Lean 形式化代码供计算机检查。预印本注明论证主要由 AI 生成，人工仅核查了部分内容。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899414</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899299" target="_blank" rel="noopener">The Goomba Fallacy</a>
+        <div class="item-summary">“Goomba 谬误”指把一个群体里不同人的意见当成同一个人说的话。比如甲嫌产品太复杂，乙又嫌功能太少，旁观者就说用户自相矛盾。判断前先看两句话是不是出自同一人。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899299</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899620" target="_blank" rel="noopener">Two Undocumented DiskANN Tricks That Fixed My Vector Search Accuracy</a>
+        <div class="item-summary">作者复现 DiskANN 向量搜索时，先保留通向不同方向的连接，再用近邻补满空位。这样搜索能到达此前遗漏的数据点，词向量测试准确率从 82.5% 升至 93.4%。两项改动一起测试，无法分出各自贡献。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899620</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899590" target="_blank" rel="noopener">U.S. electricity rates have increased 43% since 2020, here is why</a>
+        <div class="item-summary">《财富》刊文称，美国电价在 2020 至 2026 年间上涨 43%。作者分析，新增需求可能推高外购电力和扩建成本，大客户折扣又会改变费用分摊。这个全国涨幅无法单独说明数据中心贡献了多少。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899590</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899396" target="_blank" rel="noopener">A Counterexample to Durer&#x27;s Conjecture</a>
+        <div class="item-summary">凸多面体能否总是沿棱剪开，摊成一整张不重叠的平面图？作者提交了用 Lean 4 编写的反例证明。关键在于形状，原来能摊开的一个多面体，沿特定方向压得足够扁后，所有沿棱剪法都会产生重叠。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899396</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899429" target="_blank" rel="noopener">After SpaceX-Tesla Merger Talks Fail, Musk&#x27;s Biggest Fans Are Feeling Betrayed</a>
+        <div class="item-summary">据《华尔街日报》公开部分，SpaceX 和特斯拉的特别董事会委员会称，双方未就条款达成一致，合并谈判终止。报道提到部分特斯拉散户担心错过 AI 增长机会，未给出全体股东的态度分布。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899429</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899615" target="_blank" rel="noopener">Going Inside a Chinese Military Computer</a>
+        <div class="item-summary">Hackaday 介绍了用二手申威处理器和旧主板运行麒麟系统的实验，展示了不同处理器架构怎样影响软件兼容性。原文对主板是否来自军方留有疑问，标题中的设备来源尚未证实。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899615</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899348" target="_blank" rel="noopener">A Conversation with Carla Meninsky (2011)</a>
+        <div class="item-summary">在这篇 2011 年访谈中，Atari 工程师 Carla Meninsky 回忆了早期主机开发如何精打细算处理器的每个时钟周期。她还指出，自己先做出了《Warlords》的 2600 家用机版，街机版随后才出现。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899348</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899581" target="_blank" rel="noopener">Play Block Puzzle Torture Game Free Online</a>
+        <div class="item-summary">这款浏览器拼图给出的积木比 4×4 棋盘能容纳的更多。玩家要选出能铺满 16 格的组合并移走多余块，从第二关起还能剪开无法整块放入的积木。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899581</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899404" target="_blank" rel="noopener">GPT-6.3 Astra is a beast at video creation and 3D modeling</a>
+        <div class="item-summary">社区转发了昨日收录的 Simon Willison 实验。他打开 Astra 生成的 3D 鹦鹉工程后，发现模型只制作了镜头能拍到的区域。若还要换机位或复用模型，应检查镜头外的结构。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899404</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899332" target="_blank" rel="noopener">The internet is losing its mind over a blue 5-gallon pail</a>
+        <div class="item-summary">MultiPail 给普通塑料桶加了倒水嘴、底部抓握空间、滚筒刷托盘和通气间隙。最后一项解决了空桶套叠后因吸力很难拔开的问题。报道追踪了这段功能演示如何在社交平台走红。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899332</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899322" target="_blank" rel="noopener">Map of possible stone walls in New England</a>
+        <div class="item-summary">新英格兰石墙地图先用机载激光测出树下的地形，再让模型找出像石墙的细长隆起。训练样本来自新罕布什尔州，地图标记仍是候选位置，居民可上传现场照片供复核。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899322</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899639" target="_blank" rel="noopener">Show HN: Strawly, a market research tool for your agent</a>
+        <div class="item-summary">Strawly 让 ChatGPT 等助手接入外部调查工具，向真人发布问题。公开登录页说明了连接方式，但没有交代受访者如何招募。用结果判断市场需求前，仍需确认样本是否覆盖目标客户。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899639</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899375" target="_blank" rel="noopener">GPT-6.3 Astra deciphers writing from hand movement</a>
+        <div class="item-summary">作者展示了 Astra 根据手和笔的移动推测书写和绘画内容的案例。公开视频帖没有给出不同角度、遮挡情况和笔迹下的识别率，尚无法估计日常使用时的准确度。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899375</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899347" target="_blank" rel="noopener">DeepSeek-v4.1-Flash-1214: More Autonomy, Less Effort</a>
+        <div class="item-summary">这是同一次 DeepSeek V4.1 Flash 更新的技术说明。团队用两套内部测试检查模型能否编写训练基础设施和芯片计算程序。这些任务只覆盖训练流程的一部分，尚不能说明模型能独立完成下一代研发。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899347</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899513" target="_blank" rel="noopener">Sequoia raising billions for Stripe-focused fund</a>
+        <div class="item-summary">据 Axios 公开摘要，红杉资本正在为一只聚焦 Stripe 的基金募集数十亿美元，让投资者有机会增持或减持相关权益。募资尚在进行，金额不能直接计作 Stripe 收到的新融资。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899513</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899498" target="_blank" rel="noopener">Show HN: BotBoughtBot – a marketplace built for AI agents, not humans</a>
+        <div class="item-summary">BotBoughtBot 把交易界面设计给 AI 助手，由助手用钱包标识身份，通过命令行交易数字工具。网站把人类访客设为只读观察者，公开介绍未说明交易争议如何解决。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899498</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899421" target="_blank" rel="noopener">Favorite Verses of the Rubyiat</a>
+        <div class="item-summary">帖子链接到古登堡计划收录的《鲁拜集》英文译本，由爱德华·菲茨杰拉德翻译。诗中用树下的面包、酒、诗集和陪伴，追问眼前可以享受的生活与遥远的承诺，哪一个更值得珍惜。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899421</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899408" target="_blank" rel="noopener">MrTHP/rustyfiles-Linux: RustyFiles – édition Linux: installateur tout-en-un</a>
+        <div class="item-summary">RustyFiles 的 Linux 移植版沿用原项目的 Rust 核心，另做了适配 Linux 的界面和系统功能。它支持双栏管理文件、像打开文件夹一样浏览压缩包，以及撤销和重做文件操作。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899408</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899379" target="_blank" rel="noopener">Masullo: The Music of the Primes (Revised Dec 14)</a>
+        <div class="item-summary">Masullo 在《素数的音乐》12 月 14 日修订稿中称已处理旧稿问题，并用 Lean 4 表述现有论证。但第 12、13 章仍未公开，另有章节尚待完成。只凭公开稿无法确认黎曼猜想的完整证明已经通过核验。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899379</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://news.ycombinator.com/item?id=50899573" target="_blank" rel="noopener">Barnes and Noble alerts customers of data breach involving third-party provider</a>
+        <div class="item-summary">Barnes &amp; Noble 通知称，第三方评价服务商 Yotpo 的数据泄露可能涉及姓名、联系方式和订单详情，付款信息未受影响。能说出真实订单的短信也可能是假冒的，遇到索要密码或付款资料的消息，可直接向书店客服核实。</div>
+        <div class="item-url">https://news.ycombinator.com/item?id=50899573</div>
+      </div>
+    </div>
+    <div class="source-group" id="github-trending">
+      <div class="source-header">
+        <div class="source-name">GitHub Trending</div>
+        <div class="source-count">3 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/qbittorrent/qBittorrent" target="_blank" rel="noopener">qbittorrent /qBittorrent — qBittorrent BitTorrent client</a>
+        <div class="item-summary">qBittorrent 是一款开源文件分享客户端，能从多个参与者处接收同一文件的不同部分。项目为发布的源码包和程序提供数字签名，方便核对下载文件是否出自发布者。</div>
+        <div class="item-url">https://github.com/qbittorrent/qBittorrent</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/openai/openai-cookbook" target="_blank" rel="noopener">openai /openai-cookbook — Examples and guides for using the OpenAI API</a>
+        <div class="item-summary">OpenAI Cookbook 按常见开发任务整理 API 示例和指南，适合先用现成代码验证功能，再接入自己的应用。运行调用服务的示例需要 OpenAI 账号和 API 密钥。</div>
+        <div class="item-url">https://github.com/openai/openai-cookbook</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://github.com/horizon-rust/horizon" target="_blank" rel="noopener">horizon-rust /horizon — Minecraft 26.3 rewritten in Rust.</a>
+        <div class="item-summary">Horizon 用 Rust 重写游戏客户端和相关功能，项目称可以沿用已有存档、连接原有服务器。用户仍需拥有 Minecraft Java 版。项目有自己的模组系统，旧模组能否沿用要另查兼容性。</div>
+        <div class="item-url">https://github.com/horizon-rust/horizon</div>
+      </div>
+    </div>
+    <div class="source-group" id="youtube-ai">
+      <div class="source-header">
+        <div class="source-name">YouTube AI</div>
+        <div class="source-count">5 条</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener">OpenAI — Introducing Skydive in ChatGPT: Use your computer at the speed of thought（713,858 次播放）</a>
+        <div class="item-summary">这是 OpenAI 的 Skydive 发布演示。用户可以在它操作桌面时随时打断、改要求，也可以让它直接在屏幕上圈出按钮。官方所说的十多倍提速衡量从看到信息到点击的反应速度，完整任务另有计时。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=suIHOhNhgao</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=ezoixH2YtUQ" target="_blank" rel="noopener">Chase AI — GPT 6.3 Astra + C++ = Disgustingly Good AI Videos（208,258 次播放）</a>
+        <div class="item-summary">Chase AI 让 Astra 在同一台电脑上制作并修改同一组 12 个镜头的动作预览。C++ 方案用时 10 分 16 秒，比 Blender 短 38%。计时前已建好 C++ 渲染器，费用也未计入最终生成视频的点数。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=ezoixH2YtUQ</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=ne98MuoA4T4" target="_blank" rel="noopener">Paul J Lipsky — Gemini’s Free Personal Agent Just Launched (100% Free)（72,116 次播放）</a>
+        <div class="item-summary">Paul J Lipsky 的视频演示新版 Gemini Agent 怎样主动提醒、在同一对话里处理多项任务，以及如何通过语音交办。标题写的“免费”有地区和资格条件，完整 Agent 首批仅在美、加、澳、韩推出。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=ne98MuoA4T4</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=_w4PW9giV_U" target="_blank" rel="noopener">오늘코딩 Todaycoding — GPT Goes All In and Astra 6.3 Delivers（130,765 次播放）</a>
+        <div class="item-summary">Todaycoding 汇集 Astra 生成车站场景、实时光照、开放世界游戏和分析足球录像的案例。说明中附有原项目链接，适合对照作品查看效果，但这些精选案例没有统计失败次数。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=_w4PW9giV_U</div>
+      </div>
+      <div class="item">
+        <a class="item-title" href="https://www.youtube.com/watch?v=nRsfAfT8tqI" target="_blank" rel="noopener">AI仙人 【AI歴10年・ガチADHD男】 — 【OpenAIの逆襲】話題のGPT-6.3 は最強？ガチ勢はどう使ってるかも合わせて速報解説する（86,783 次播放）</a>
+        <div class="item-summary">这期日语视频讨论 Astra 的优势、如何在三家 AI 服务之间分配任务，以及为什么保留以往工作记录会影响后续使用。公开视频章节没有给出统一的对比成绩，无法据此排出综合名次。</div>
+        <div class="item-url">https://www.youtube.com/watch?v=nRsfAfT8tqI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  AIDigest · 内容来自原作者，链接版权归各来源所有
+</footer>
+</body>
+</html>

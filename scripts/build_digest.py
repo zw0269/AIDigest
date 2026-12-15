@@ -298,6 +298,8 @@ def render_html(date: str, items: list[dict]) -> str:
     total = len(items)
     by_section_count = {k: len(v) for k, v in by_section.items()}
     sources_set = {it["source"] for it in items}
+    reading = DIGESTS / f"reading-{date}.html"
+    reading_link = f' · <a href="{escape(reading.name)}">阅读主题解读</a>' if reading.is_file() else ""
 
     parts: list[str] = []
     parts.append(f"""<!doctype html>
@@ -318,7 +320,7 @@ def render_html(date: str, items: list[dict]) -> str:
 <div class="hero">
   <span class="hero-eyebrow">{date}</span>
   <h1>AI 内容摘要</h1>
-  <p class="lead">当日抓取 {total} 条 · 英文摘要附中文翻译 · 中文摘要直接展示</p>
+  <p class="lead">当日抓取 {total} 条 · 英文摘要附中文翻译 · 中文摘要直接展示{reading_link}</p>
   <div class="hero-meta">
     <div class="metric"><div class="metric-value">{total}</div><div class="metric-label">条目总数</div></div>
 """)

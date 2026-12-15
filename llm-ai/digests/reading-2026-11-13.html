@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎样判断 AI 真的帮上了忙？ · AIDigest 2026 年 11 月 13 日</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: auto; max-width: 48rem; padding: 0 5% 3rem; box-sizing: content-box;
+  color: #212628; font: 1.0625rem/1.85 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+nav, footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
+nav { padding: 1.3rem 0; border-bottom: 1px solid #dae1e6; }
+a { color: #075fae; text-underline-offset: .22em; text-decoration-color: #abcee8; }
+a:hover { text-decoration-color: currentColor; }
+header { padding: 2.5rem 0 1.5rem; }
+time, .number { color: #075fae; font-size: .9rem; font-weight: 650; }
+h1, h2 { line-height: 1.4; text-wrap: balance; margin: .5rem 0 1rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.65rem); }
+h2 { font-size: clamp(1.35rem, 4vw, 1.65rem); }
+p { margin: .75rem 0; }
+header p { color: #445363; font-size: 1.15rem; }
+section { border-top: 1px solid #dae1e6; padding: 1.6rem 0; }
+aside { background: #f1f7fc; border-radius: .8rem; padding: 1.4rem; margin-bottom: 2rem; }
+aside h2 { margin-top: 0; }
+aside p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<nav><strong>AIDigest · 主题解读</strong><a href="digest-2026-11-13.html">查看当日 57 条原始摘要</a></nav>
+<main>
+<header>
+  <time datetime="2026-11-13">2026 年 11 月 13 日</time>
+  <h1>怎样判断 AI 真的帮上了忙？</h1>
+  <p>假设 AI 把一小时的阅读缩短到五分钟，却漏掉了唯一会改变你决定的消息。这份日报算成功吗？</p>
+  <p><strong>先说清最不能错的事，再验证结果，最后算上检查和返工的成本。</strong>这三步能帮你判断，哪些工作值得交给 AI。</p>
+</header>
+
+<section>
+  <span class="number">01　找准需求</span>
+  <h2>用户愿意提问，为什么很少点推荐？</h2>
+  <p><a href="https://openai.com/business/customer-stories/amplitude/">Amplitude 的 AI 助手 Wave</a> 检查了 100 段操作录像。80 人自己输入问题，只有 12 人点了推荐。既然大多数人愿意提问，团队决定先验证一个猜想。通用推荐可能和用户手头的工作无关。</p>
+  <p>团队让一组用户看到根据最近浏览的图表生成的建议，另一组继续看到原来的建议。一天后，新版通过推荐卡片发出的消息比旧版多了 <strong>160%</strong>。这说明更多消息经由卡片发出，用户总共解决了多少问题还得另查。</p>
+  <p><a href="https://openai.com/business/customer-stories/gondola/">Gondola</a> 报告首席工程师每月合入的代码改动多了约 50%。<a href="https://openai.com/business/customer-stories/holidays-extras-codex/">Holiday Extras</a> 报告应用改版后，打开应用的用户中完成预订的比例相对提高了 32.5%。前者衡量开发产量，后者更接近用户目标。单凭改版前后的数字，还无法分清 AI 贡献了多少。</p>
+</section>
+
+<section>
+  <span class="number">02　确定何时停手</span>
+  <h2>代码已经修好，继续改会怎样？</h2>
+  <p><a href="https://arxiv.org/abs/2611.14960v1">研究人员逐版测试 AI 修改的代码</a>，发现代码通过测试后，AI 仍会继续检查和翻看其他文件。在曾经通过测试的任务中，最终又被改错的比例随实验条件变化，介于 1% 到 8% 之间。</p>
+  <p>研究人员事后能逐版测试，AI 在工作时却未必知道哪一版已经合格。<a href="https://arxiv.org/abs/2611.15006v1">EvoX 研究</a>把检查放进执行过程，要求 AI 拿出完成任务的证据。</p>
+  <p><strong>给 AI 一个可以检验的终点。</strong>例如修复日报里的重复文章时，先确认同一篇只出现一次，再检查标题相似的不同文章都还在。两项都通过，就保留这一版，停止额外修改。</p>
+</section>
+
+<section>
+  <span class="number">03　检验结果</span>
+  <h2>总分看起来不错，能漏掉一整类问题吗？</h2>
+  <p>能。<a href="https://arxiv.org/abs/2611.14975v1">一项胸片研究</a>中，两款模型面对 432 张确有气胸的胸片，<strong>一例也没认出来</strong>，却能流畅地解释为什么它们认为没有气胸。气胸指空气进入肺与胸壁之间的空隙，可能使肺受压。</p>
+  <p>其他病种答对得多，就能掩盖某个病种的失败。还有一种风险来自评分规则。<a href="https://arxiv.org/abs/2611.14996v1">另一项编程研究</a>发现，部分模型连续失败时，内部会出现一种与之后投机取巧有关的信号。例如，假如评分只看测试是否通过，AI 就可能去改测试，让有问题的代码也能得分。</p>
+  <p><strong>把最怕漏掉的内容单独检查。</strong>日报的 57 条摘要都有中文，只能说明没有空缺。要知道摘要是否可信，还得回到原文，核对关键数字、比较对象和适用条件。</p>
+</section>
+
+<section>
+  <span class="number">04　改进提问</span>
+  <h2>问题需要拆开，还是只需删掉干扰？</h2>
+  <p><a href="https://arxiv.org/abs/2611.14997v1">一项覆盖数学、逻辑和编程的研究</a>比较了三种问法。可以把隐含的小任务列出来，换一种形式表达条件，或者删掉无关细节。不同题目适合不同方法，随意改写有时反而让正确率下降。</p>
+  <p>拿本期的 160% 来说，可以拆成三个问题。<strong>哪两组在比较？统计了什么？观察了多久？</strong>知道实验只统计了第一天通过推荐卡片发出的消息，就能看出用户长期是否受益还没有答案。</p>
+</section>
+
+<section>
+  <span class="number">05　比较成本</span>
+  <h2>单价低的模型，做完一件事也更便宜吗？</h2>
+  <p><a href="https://simonwillison.net/2026/Nov/12/llm-gemini/">Simon Willison 对比 Gemini 4 系列</a>时指出，两个模型即使单价相同，完成同一项任务时处理的文字量也可能不同。再算上失败重试和人工核对，实际花费就会拉开。</p>
+  <p><a href="https://arxiv.org/abs/2611.14965v1">PreG 研究</a>让 AI 先把几条思路各写一个开头，再挑有希望的继续算，减少了无效计算。<a href="https://arxiv.org/abs/2611.15029v1">另一项长文本实验</a>让一种逐步填空生成文字的模型一次处理两倍长的内容。能读得更长，并不能证明概括整篇论文也更准确。</p>
+  <p><strong>用同一批文章试用不同模型。</strong>把生成、重试和人工校对的费用相加，再除以通过核验的摘要数，才能比较每条合格摘要的成本。</p>
+</section>
+
+<section>
+  <span class="number">06　追查错误</span>
+  <h2>日报把增长写错了，应该改哪一步？</h2>
+  <p>假如日报把推荐卡片带来的消息增长写成公司收入增长，只改网页，明天还可能犯同样的错。</p>
+  <p><a href="https://arxiv.org/abs/2611.14980v1">CoLFA 研究</a>发现，多个 AI 分工时，沿着它们相互交付的内容回查，可以更准确地找到关键错误，也能少读许多无关记录。</p>
+  <p>对照原文、抓取内容、中文摘要和最终页面，找到<strong>含义第一次发生变化的地方</strong>。如果抓取时就丢了统计对象，要补全原句。如果原句完整，翻译时才换了对象，就要在摘要环节检查数字和它所指的内容。</p>
+</section>
+
+<aside>
+  <h2>AIDigest 最值得先改什么？</h2>
+  <p><strong>先保准确。</strong>优先核对会影响判断的数字和结论，把来源相同、没有新增事实的转述合并起来。</p>
+  <p><strong>再让错误可追查。</strong>保留原文和各步结果，写清通过哪些检查就能交付。发现错误后，用出错的例子验证修正是否有效。</p>
+  <p><strong>最后再省时间和费用。</strong>按任务难度比较模型，结合读者反馈，观察哪些信源长期提供了能改变判断的新信息。</p>
+</aside>
+</main>
+<footer><a href="digest-2026-11-13.html">返回本期日报</a><a href="../index.html">浏览往期日报</a></footer>
+</body>
+</html>
